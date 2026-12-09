@@ -23,7 +23,7 @@
     ]
   },
   "engines": {
-    "node": ">=24.22.2"
+    "node": ">=24.22.3"
   },
   "dependencies": {
     "@excalidraw/random-username": "1.0.0",
