@@ -81,7 +81,7 @@ The application runs in Docker containers with the following services:
 Copy `.env.development` or `.env.production` to `.env` and configure:
 
 ```bash
-VITE_APP_STORAGE_BACKEND=http                          # Backend type: "http" or "firebase"
+VITE_APP_STORAGE_BACKEND=http                          # Backend type: "http" (firebase is stubbed)
 VITE_APP_HTTP_STORAGE_BACKEND_URL=http://localhost:8080 # REST API URL for HTTP backend
 VITE_APP_WS_SERVER_URL=http://localhost:5001           # WebSocket server for collaboration
 ```
@@ -94,7 +94,7 @@ The pluggable storage backend system is the main architectural difference from u
 
 - **StorageBackend interface** (`excalidraw-app/data/StorageBackend.ts`): Defines the contract
 - **HTTP Backend** (`excalidraw-app/data/httpStorage.ts`): REST API implementation
-- **Firebase Backend** (`excalidraw-app/data/firebase.ts`): Original upstream backend (optional)
+- **Firebase Backend** (`excalidraw-app/data/firebase.ts`): Upstream code, kept unchanged for clean merges. The `firebase` package is not installed; its imports resolve to `excalidraw-app/firebase-stub/`, which throws
 - **Backend selection** (`excalidraw-app/data/config.ts`): Routes to backend via `VITE_APP_STORAGE_BACKEND` env var
 
 All backends implement the same interface for:

@@ -109,6 +109,11 @@ export default defineConfig(({ mode }) => {
             "../packages/laser-pointer/src/index.ts",
           ),
         },
+        // This fork ships no firebase package, see firebase-stub/README.md.
+        {
+          find: /^firebase\/(app|firestore|storage)$/,
+          replacement: path.resolve(__dirname, "./firebase-stub/$1.ts"),
+        },
       ],
     },
     build: {
