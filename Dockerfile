@@ -30,10 +30,12 @@ RUN npm_config_target_arch=${TARGETARCH} yarn build:app:docker
 
 FROM --platform=${TARGETPLATFORM} nginx/nginx-unprivileged:1.30.9-alpine3.24-slim@sha256:169b069632fc542f6cee7a4bc7df2c50c27364faa26df14a0fbff44ea2092607 as production
 
-# The base image is rebuilt less often than Alpine publishes security fixes,
-# so upgrade its packages at build time. The image runs as user 101 (nginx).
+# The base image contains zlib and busybox versions with CVE-2026-4738 and
+# CVE-2026-140044. Alpine 3.24 publishes the fixed packages, so upgrade only
+# those. Remove a package from the list once the base image contains its fix.
+# The image runs as user 101 (nginx).
 USER root
-RUN apk upgrade --no-cache
+RUN apk upgrade --no-cache zlib busybox busybox-binsh ssl_client
 USER 101
 
 COPY --from=production_buildstage /node/app/excalidraw-app/build /usr/share/nginx/html
