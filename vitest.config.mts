@@ -70,6 +70,15 @@ export default defineConfig({
         find: /^@excalidraw\/laser-pointer\/(.*?)/,
         replacement: path.resolve(__dirname, "./packages/laser-pointer/src/$1"),
       },
+      // This fork ships no firebase package, see
+      // excalidraw-app/firebase-stub/README.md.
+      {
+        find: /^firebase\/(app|firestore|storage)$/,
+        replacement: path.resolve(
+          __dirname,
+          "./excalidraw-app/firebase-stub/$1.ts",
+        ),
+      },
     ],
   },
   //@ts-ignore
