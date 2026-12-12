@@ -6,7 +6,7 @@
   "image": "mcr.microsoft.com/devcontainers/base:bullseye",
   "features": {
     "ghcr.io/devcontainers/features/node:1": {
-      "version": "24.22.3",
+      "version": "24.24.0",
       "pnpmVersion": "latest",
       "nvmVersion": "latest"
     }
