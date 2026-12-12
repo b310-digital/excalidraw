@@ -1,4 +1,4 @@
-FROM node:24.22.3-bookworm
+FROM node:24.24.0-bookworm
 
 # Vite wants to open the browser using `open`, so we
 # need to install those utils.

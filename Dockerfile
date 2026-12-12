@@ -1,4 +1,4 @@
-FROM --platform=${BUILDPLATFORM} node:24.22.3@sha256:49f7adaf9f1574bc45c20ea317139b39a59d7e758d0e93745e112fd85cb42623 AS build
+FROM --platform=${BUILDPLATFORM} node:24.24.0@sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624 AS build
 
 WORKDIR /node/app
 
