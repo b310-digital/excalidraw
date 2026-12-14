@@ -52,6 +52,28 @@ USER 101
 
 COPY --from=production_buildstage /node/app/excalidraw-app/build /usr/share/nginx/html
 
+# Serve upstream's 404 page (public/404.html) for unknown paths. The paths in
+# excalidraw-app/app_routes.ts serve the app, as the rewrites in vercel.json do.
+COPY <<'EOF' /etc/nginx/conf.d/default.conf
+server {
+    listen       8080;
+    server_name  localhost;
+    root         /usr/share/nginx/html;
+    index        index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location = /excalidraw-plus-export {
+        try_files /index.html =404;
+    }
+
+    error_page 404 /404.html;
+    error_page 500 502 503 504 /50x.html;
+}
+EOF
+
 HEALTHCHECK CMD wget -q -O /dev/null http://127.0.0.1:8080 || exit 1
 
 FROM build as development
