@@ -54,4 +54,45 @@ jobs:
           docker exec excalidraw-ci wget -q -O /dev/null http://127.0.0.1:8080
 
       - name: Build the development image
-        run: docker build --target development -t excalidraw-dev:ci .
+        run: |
+          docker build --target development \
+            --build-arg USER_UID="$(id -u)" --build-arg USER_GID="$(id -g)" \
+            -t excalidraw-dev:ci .
+
+      - name: Test the development image
+        run: |
+          set -euo pipefail
+          # as docker-compose.yml runs it: the source mounted, node_modules in
+          # a volume, the dev server started with pnpm start
+          docker run -d --name excalidraw-dev-ci -p 3000:3000 \
+            -e NODE_ENV=development -e VITE_APP_PORT=3000 \
+            -v excalidraw-dev-ci-modules:/node/app/node_modules \
+            -v "$PWD:/node/app" \
+            excalidraw-dev:ci pnpm start
+          trap 'docker logs excalidraw-dev-ci 2>&1 | tail -50; docker rm -f excalidraw-dev-ci >/dev/null' EXIT
+
+          # pnpm install runs first, then vite starts
+          for _ in $(seq 1 300); do
+            curl -fs -o /dev/null http://localhost:3000/ && break
+            sleep 2
+          done
+          status=$(curl -s -o body.html -w '%{http_code}' http://localhost:3000/)
+          if [ "$status" != 200 ] || ! grep -q "<title>Excalidraw" body.html; then
+            echo "::error::the dev server returned $status"
+            exit 1
+          fi
+          echo "dev server -> $status"
+
+          # runs as the host user, so files it creates in the mounted source
+          # tree belong to the host user
+          test "$(docker exec excalidraw-dev-ci id -u)" = "$(id -u)"
+          test "$(stat -c %u excalidraw-app/node_modules)" = "$(id -u)"
+
+          # pnpm comes from corepack, at the version in package.json
+          expected=$(jq -r '.packageManager | split("@")[1] | split("+")[0]' package.json)
+          actual=$(docker exec excalidraw-dev-ci pnpm -v)
+          if [ "$actual" != "$expected" ]; then
+            echo "::error::pnpm $actual in the dev image, expected $expected"
+            exit 1
+          fi
+          echo "pnpm $actual"
