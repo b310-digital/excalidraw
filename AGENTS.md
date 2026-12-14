@@ -4,7 +4,7 @@ This file provides guidance to agents when working with code in this repository.
 
 ## Project Overview
 
-This is a fork of Excalidraw that removes Firebase dependencies and adds support for custom backend storage. The project is a yarn monorepo with multiple packages and a demo app, built with React, TypeScript, and Vite.
+This is a fork of Excalidraw that removes Firebase dependencies and adds support for custom backend storage. The project is a pnpm monorepo with multiple packages and a demo app, built with React, TypeScript, and Vite.
 
 **Important**: This fork's key architectural difference from upstream Excalidraw is the pluggable storage backend system that allows HTTP-based storage instead of requiring Firebase.
 
@@ -21,43 +21,43 @@ examples/               # Integration examples
 
 ## Development Commands
 
-**Always use yarn, not npm** - this is a yarn workspace monorepo.
+**Always use pnpm, not npm or yarn** - this is a pnpm workspace monorepo.
 
 ```bash
 # Install dependencies
-yarn
+pnpm install
 
 # Start development server (runs with HTTPS on port 3000)
-yarn start
+pnpm start
 
 # Build for production (Docker)
-yarn build:app:docker
+pnpm build:app:docker
 
 # Build the core package
-yarn build:package
+pnpm build:packages
 
 # Testing
-yarn test              # Run tests in watch mode
-yarn test:all          # Run all tests (typecheck, linting, tests)
-yarn test:app          # Run Vitest tests only
-yarn test:coverage     # Run tests with coverage report
-yarn test:ui           # Run tests with Vitest UI
-yarn test:update       # Update test snapshots
+pnpm test              # Run tests in watch mode
+pnpm test:all          # Run all tests (typecheck, linting, tests)
+pnpm test:app          # Run Vitest tests only
+pnpm test:coverage     # Run tests with coverage report
+pnpm test:ui           # Run tests with Vitest UI
+pnpm test:update       # Update test snapshots
 
 # Linting and formatting
-yarn test:code         # ESLint check
-yarn test:other        # Prettier check
-yarn fix               # Auto-fix formatting and linting issues
-yarn fix:code          # Auto-fix ESLint issues
-yarn fix:other         # Auto-fix Prettier issues
+pnpm test:code         # ESLint check
+pnpm test:other        # Prettier check
+pnpm fix               # Auto-fix formatting and linting issues
+pnpm fix:code          # Auto-fix ESLint issues
+pnpm fix:other         # Auto-fix Prettier issues
 
 # Type checking
-yarn test:typecheck    # Run TypeScript type checking
+pnpm test:typecheck    # Run TypeScript type checking
 
 # Cleanup
-yarn rm:build          # Remove all build artifacts
-yarn rm:node_modules   # Remove all node_modules
-yarn clean-install     # Clean install (removes node_modules and reinstalls)
+pnpm rm:build          # Remove all build artifacts
+pnpm rm:node_modules   # Remove all node_modules
+pnpm clean-install     # Clean install (removes node_modules and reinstalls)
 ```
 
 ## Docker Setup
@@ -157,13 +157,13 @@ import { render, checkpoint } from "./test-utils";
 
 ```bash
 # Run tests matching pattern
-yarn test <pattern>
+pnpm test <pattern>
 
 # Run specific test file
-yarn test packages/excalidraw/components/App.test.tsx
+pnpm test packages/excalidraw/components/App.test.tsx
 
 # Update snapshots after intentional changes
-yarn test:update
+pnpm test:update
 ```
 
 ## Common Development Tasks
@@ -221,7 +221,7 @@ Each package has standardized scripts:
 - Translations via `i18n.ts` with `t()` function
 - Locale files in `packages/excalidraw/locales/`
 - Dynamic loading based on browser language
-- Coverage reports: `yarn locales-coverage`
+- Coverage reports: `pnpm locales-coverage`
 
 ## Key Files to Know
 
@@ -244,3 +244,19 @@ Each package has standardized scripts:
 
 - For new DOM/browser API usage, use `app.ownerDocument` and `app.ownerWindow` instead of globals; without `app`, derive them from the mounted node's `ownerDocument` and its `defaultView`.
 - When overriding properties of an existing type, prefer `Merge<Base, Overrides>` from `@excalidraw/common/utility-types` over `Omit<Base, keyof Overrides> & Overrides`.
+
+# Crowdin (translations)
+
+Crowdin is the source of truth for `packages/excalidraw/locales/*.json` (except `en.json`). The GitHub integration reads `en.json` from `master` (Crowdin branch `master`, hence `-b master` on every CLI command) and pushes translations to `l10n_master`; edits committed straight to locale files are overwritten on its next sync.
+
+Workflow for changing translations:
+
+1. Check out `l10n_master` and pull. Older locale files would be imported as extra translations and can override translators' newer fixes.
+2. Edit the locale JSON files; keep `{{placeholders}}` and tags intact.
+3. Upload each edited language: `crowdin upload translations -b master -l <lang> --import-eq-suggestions --preserve-hierarchy`.
+   - `--preserve-hierarchy` is required: without it the CLI looks for `en.json` at the root of the Crowdin branch and fails ("Source file … does not exist"), even though `--dryrun` passes.
+   - `-l` takes one language (repeated flags keep only the last); without it, every language is uploaded.
+   - `--import-eq-suggestions` keeps translations identical to the English source (key names like `Ctrl`, `Tab`, product names); otherwise Crowdin skips them as untranslated.
+   - Uploads land as unapproved suggestions. A string with an approved translation keeps exporting the approved one, so changing an approved translation also needs an approval (Crowdin editor, or the API: add the translation, then `POST /approvals`).
+4. Sync back: `crowdin download -b master` in the same checkout. The output matches the integration's files byte for byte, so its next sync finds nothing to push.
+5. Check `git diff`: the edited files should match your edits exactly (a mismatch means Crowdin still exports another translation). Commit and push to `l10n_master`; CI recomputes `percentages.json`.

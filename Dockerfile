@@ -2,22 +2,34 @@ FROM --platform=${BUILDPLATFORM} node:24.24.0@sha256:2eff7bfe375e165896a9398f15e
 
 WORKDIR /node/app
 
+# pnpm is provided by corepack, at the version pinned by "packageManager" in
+# package.json
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+RUN corepack enable
+
+# only the files pnpm install needs, so the install layer below stays cached
+# until dependencies change. Collected automatically so that new workspace
+# packages from upstream need no change here.
+FROM build as manifests
+
+COPY . .
+RUN find . -type f ! -name package.json ! -name pnpm-lock.yaml \
+    ! -name pnpm-workspace.yaml -delete \
+    && find . -type d -empty -delete
 
 FROM build as production_buildstage
 
-COPY package.json yarn.lock ./
-COPY excalidraw-app/package.json ./excalidraw-app/
-COPY packages/excalidraw/package.json ./packages/excalidraw/
-COPY packages/common/package.json ./packages/common/
-COPY packages/element/package.json ./packages/element/
-COPY packages/math/package.json ./packages/math/
-COPY packages/fractional-indexing/package.json ./packages/fractional-indexing/
-COPY packages/laser-pointer/package.json ./packages/laser-pointer/
+COPY --from=manifests /node/app ./
 
 # do not ignore optional dependencies:
 # Error: Cannot find module @rollup/rollup-linux-x64-gnu
-RUN --mount=type=cache,target=/root/.cache/yarn \
-    npm_config_target_arch=${TARGETARCH} yarn --frozen-lockfile --network-timeout 600000
+#
+# the pnpm store lives in a cache mount, so packages are copied (not linked)
+# into node_modules
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
+    npm_config_target_arch=${TARGETARCH} pnpm install --frozen-lockfile \
+    --store-dir /pnpm/store --package-import-method copy \
+    --config.fetch-timeout=600000
 
 COPY . .
 
@@ -26,7 +38,7 @@ ARG NODE_ENV=production
 ARG VITE_APP_STORAGE_PORT=5011
 ARG VITE_APP_ROOM_PORT=5012
 
-RUN npm_config_target_arch=${TARGETARCH} yarn build:app:docker
+RUN npm_config_target_arch=${TARGETARCH} pnpm build:app:docker
 
 FROM --platform=${TARGETPLATFORM} nginx/nginx-unprivileged:1.30.9-alpine3.24-slim@sha256:169b069632fc542f6cee7a4bc7df2c50c27364faa26df14a0fbff44ea2092607 as production
 
