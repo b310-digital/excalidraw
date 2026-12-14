@@ -19,9 +19,9 @@ import { restoreElements } from "../../packages/excalidraw/data/restore";
 
 import { reconcileElements } from "../../packages/excalidraw/data/reconcile";
 
-import { getSyncableElements } from ".";
+import { getSyncableElements } from "./syncable";
 
-import type { SyncableExcalidrawElement } from ".";
+import type { SyncableExcalidrawElement } from "./syncable";
 
 import type {
   AppState,
