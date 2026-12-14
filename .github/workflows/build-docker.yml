@@ -1,13 +1,14 @@
 name: Build Docker image
 
 on:
+  pull_request:
   push:
     branches:
-      - release
+      - master
 
 jobs:
   build-docker:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
-      - run: docker build -t excalidraw .
+      - run: docker build --target production -t excalidraw .
