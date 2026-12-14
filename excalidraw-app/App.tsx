@@ -508,7 +508,7 @@ const ExcalidrawWrapper = () => {
           }, [] as FileId[]) || [];
 
         if (data.isExternalScene) {
-          getStorageBackend()
+          Promise.resolve(getStorageBackend())
             .then((storageBackend) => {
               if (fileIds.length) {
                 // Direct storage call (not through FileManager), so track manually

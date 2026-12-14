@@ -185,7 +185,7 @@ class Collab extends PureComponent<CollabProps, CollabState> {
           throw new AbortError();
         }
 
-        const storageBackend = await getStorageBackend();
+        const storageBackend = getStorageBackend();
         return storageBackend.loadFilesFromStorageBackend(
           `files/rooms/${roomId}`,
           roomKey,
@@ -198,7 +198,7 @@ class Collab extends PureComponent<CollabProps, CollabState> {
           throw new AbortError();
         }
 
-        const storageBackend = await getStorageBackend();
+        const storageBackend = getStorageBackend();
         const { savedFiles, erroredFiles } =
           await storageBackend.saveFilesToStorageBackend({
             prefix: `${FIREBASE_STORAGE_PREFIXES.collabFiles}/${roomId}`,
@@ -379,7 +379,7 @@ class Collab extends PureComponent<CollabProps, CollabState> {
   ) => {
     syncableElements = cloneJSON(syncableElements);
     try {
-      const storageBackend = await getStorageBackend();
+      const storageBackend = getStorageBackend();
       const storedElements = await storageBackend.saveToStorageBackend(
         this.portal,
         syncableElements,
@@ -1001,7 +1001,7 @@ class Collab extends PureComponent<CollabProps, CollabState> {
       this.excalidrawAPI.resetScene();
 
       try {
-        const storageBackend = await getStorageBackend();
+        const storageBackend = getStorageBackend();
         const elements = await storageBackend.loadFromStorageBackend(
           roomLinkData.roomId,
           roomLinkData.roomKey,
@@ -1079,7 +1079,7 @@ class Collab extends PureComponent<CollabProps, CollabState> {
     }
 
     try {
-      const storageBackend = await getStorageBackend();
+      const storageBackend = getStorageBackend();
       const elements = await storageBackend.loadFromStorageBackend(
         roomId,
         roomKey,
