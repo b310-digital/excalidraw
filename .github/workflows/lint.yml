@@ -6,6 +6,10 @@ on:
     branches:
       - master
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -21,9 +25,18 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
 
-      - name: Install and lint
-        run: |
-          pnpm install --frozen-lockfile
-          pnpm test:other
-          pnpm test:code
-          pnpm test:typecheck
+      - name: Install
+        id: install
+        run: pnpm install --frozen-lockfile
+
+      # each check runs even if an earlier one failed, so one run shows all
+      # problems
+      - name: Formatting (prettier)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm test:other
+      - name: Code (eslint)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm test:code
+      - name: Types (tsc)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pnpm test:typecheck

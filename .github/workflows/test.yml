@@ -6,6 +6,10 @@ on:
     branches:
       - master
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -18,7 +22,8 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - name: Install and test
-        run: |
-          pnpm install --frozen-lockfile
-          pnpm test:app
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      # all tests, failing below the coverage thresholds in vitest.config.mts
+      - name: Test with coverage
+        run: pnpm test:coverage

@@ -6,9 +6,52 @@ on:
     branches:
       - master
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build-docker:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
-      - run: docker build --target production -t excalidraw .
+
+      - name: Lint the Dockerfile
+        run: docker build --check .
+
+      - name: Build the production image
+        run: docker build --target production -t excalidraw:ci .
+
+      - name: Test the production image
+        run: |
+          set -euo pipefail
+          docker run -d --name excalidraw-ci -p 8080:8080 excalidraw:ci
+          trap 'docker logs excalidraw-ci; docker rm -f excalidraw-ci >/dev/null' EXIT
+
+          for _ in $(seq 1 30); do
+            curl -fs -o /dev/null http://localhost:8080/ && break
+            sleep 1
+          done
+
+          check() { # path, expected status, expected text in the body
+            local status
+            status=$(curl -s -o body.html -w '%{http_code}' "http://localhost:8080$1")
+            if [ "$status" != "$2" ] || ! grep -q "$3" body.html; then
+              echo "::error::$1 returned $status, expected $2 with '$3'"
+              exit 1
+            fi
+            echo "$1 -> $status"
+          }
+          check / 200 "<title>Excalidraw"
+          check /excalidraw-plus-export 200 "<title>Excalidraw"
+          check /does-not-exist 404 "Page not found"
+          check /sw.js 200 "workbox"
+          check /manifest.webmanifest 200 "Excalidraw"
+
+          # runs as the unprivileged nginx user
+          test "$(docker exec excalidraw-ci id -u)" = "101"
+          # the image's own health check passes
+          docker exec excalidraw-ci wget -q -O /dev/null http://127.0.0.1:8080
+
+      - name: Build the development image
+        run: docker build --target development -t excalidraw-dev:ci .

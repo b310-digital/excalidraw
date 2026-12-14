@@ -10,14 +10,14 @@ RUN corepack enable
 # only the files pnpm install needs, so the install layer below stays cached
 # until dependencies change. Collected automatically so that new workspace
 # packages from upstream need no change here.
-FROM build as manifests
+FROM build AS manifests
 
 COPY . .
 RUN find . -type f ! -name package.json ! -name pnpm-lock.yaml \
     ! -name pnpm-workspace.yaml -delete \
     && find . -type d -empty -delete
 
-FROM build as production_buildstage
+FROM build AS production_buildstage
 
 COPY --from=manifests /node/app ./
 
@@ -40,7 +40,7 @@ ARG VITE_APP_ROOM_PORT=5012
 
 RUN npm_config_target_arch=${TARGETARCH} pnpm build:app:docker
 
-FROM --platform=${TARGETPLATFORM} nginx/nginx-unprivileged:1.30.9-alpine3.24-slim@sha256:169b069632fc542f6cee7a4bc7df2c50c27364faa26df14a0fbff44ea2092607 as production
+FROM nginx/nginx-unprivileged:1.30.9-alpine3.24-slim@sha256:169b069632fc542f6cee7a4bc7df2c50c27364faa26df14a0fbff44ea2092607 AS production
 
 # The base image contains zlib and busybox versions with CVE-2026-4738 and
 # CVE-2026-140044. Alpine 3.24 publishes the fixed packages, so upgrade only
@@ -76,7 +76,7 @@ EOF
 
 HEALTHCHECK CMD wget -q -O /dev/null http://127.0.0.1:8080 || exit 1
 
-FROM build as development
+FROM build AS development
 
 # run as the unprivileged node user, remapped to the host user (see USER_UID/USER_GID
 # in .env.default), so files created in the mounted source tree belong to the host user
