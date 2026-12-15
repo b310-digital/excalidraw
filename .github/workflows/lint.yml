@@ -6,24 +6,32 @@ on:
     branches:
       - master
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   lint:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
-      - name: Setup Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
+      - name: Setup pnpm + Node
+        id: setup
+        uses: ./.github/actions/setup-pnpm
 
-      - name: Install and lint
-        run: |
-          pnpm install --frozen-lockfile
-          pnpm test:other
-          pnpm test:code
-          pnpm test:typecheck
+      # each check runs even if an earlier one failed, so one run shows all
+      # problems
+      - name: Formatting (prettier)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm test:other
+      - name: Code (eslint)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm test:code
+      - name: Types (tsc)
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: pnpm test:typecheck
