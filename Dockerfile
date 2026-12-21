@@ -40,11 +40,13 @@ ARG VITE_APP_ROOM_PORT=5012
 
 RUN npm_config_target_arch=${TARGETARCH} pnpm build:app:docker
 
-FROM nginx/nginx-unprivileged:1.30.9-alpine3.24-slim@sha256:169b069632fc542f6cee7a4bc7df2c50c27364faa26df14a0fbff44ea2092607 AS production
+FROM nginx/nginx-unprivileged:1.30.9-alpine3.24-slim@sha256:68069c02fe0c6c463c156022a2f082488504adef547c2423e94e01e1d92646fd AS production
 
-# The base image contains zlib and busybox versions with CVE-2026-4738 and
-# CVE-2026-140044. Alpine 3.24 publishes the fixed packages, so upgrade only
-# those. Remove a package from the list once the base image contains its fix.
+# Alpine 3.24 publishes security fixes for zlib and busybox before the base
+# image contains them, so upgrade only those packages. A build cache reuses
+# this layer until the base image digest changes: update the digest above to
+# install a newer fix. Remove a package from the list once the base image
+# contains its fix.
 # The image runs as user 101 (nginx).
 USER root
 RUN apk upgrade --no-cache zlib busybox busybox-binsh ssl_client
