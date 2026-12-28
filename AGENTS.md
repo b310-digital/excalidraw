@@ -8,6 +8,19 @@ This is a fork of Excalidraw that removes Firebase dependencies and adds support
 
 **Important**: This fork's key architectural difference from upstream Excalidraw is the pluggable storage backend system that allows HTTP-based storage instead of requiring Firebase.
 
+## Privacy: No External Live Requests (kits branch)
+
+For privacy reasons, the kits branch allows no live dependency on external services and no request from the browser to a third party. The app must run entirely on its own infrastructure: the static bundle, the storage backend and the collaboration server. The branch therefore disables or removes upstream features that load from or report to other hosts:
+
+- Google Fonts: the font resolver (`excalidraw-app/data/googleFonts.tsx`) is removed, so `<Excalidraw>` gets no `fontProviders`. The `preconnect` links to `fonts.googleapis.com` and `fonts.gstatic.com` in `excalidraw-app/index.html` stay commented out. Fonts ship with the bundle.
+- AI features: `aiEnabled={false}` in `excalidraw-app/App.tsx`.
+- Excalidraw+: the promo banner and the Excalidraw+ commands are removed. The overwrite dialog offers the Excalidraw+ export only when `VITE_APP_PLUS_LP` is set.
+- Social links: the X, Discord and YouTube commands are removed. The GitHub link points to `kitsteam/excalidraw`.
+- Sentry: `build:app:docker` builds with `VITE_APP_DISABLE_SENTRY=true`.
+- Firebase: not installed, see the storage backend section below.
+
+When merging upstream, check new code for requests to other hosts, such as `fetch`, `<link>`, `<script>`, `import()` from a URL, font or image CDNs, analytics and telemetry. Disable or remove each one. Never add a dependency that loads code or data from a third-party host at runtime.
+
 ## Monorepo Structure
 
 ```

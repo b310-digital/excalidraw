@@ -14,6 +14,7 @@ import { vi } from "vitest";
 import { UserIdleState } from "@excalidraw/common";
 import { t } from "@excalidraw/excalidraw/i18n";
 import {
+  COLLAB_UPDATE_INTERVAL,
   SentElements,
   decodeMessages,
   encodeMessages,
@@ -427,6 +428,10 @@ describe("collaboration message formats", () => {
 
     it("sends a pointer and the change it made as one message", async () => {
       await joinRoom();
+      // the scene sent on joining throttles the next change for one interval
+      await new Promise((resolve) =>
+        setTimeout(resolve, COLLAB_UPDATE_INTERVAL),
+      );
       mocks.emitted.length = 0;
 
       sendPointer(5);

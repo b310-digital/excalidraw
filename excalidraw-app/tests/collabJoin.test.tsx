@@ -1,4 +1,5 @@
 import { newElementWith, syncInvalidIndices } from "@excalidraw/element";
+import { COLLAB_UPDATE_INTERVAL } from "@excalidraw/excalidraw";
 import {
   decryptData,
   encryptData,
@@ -182,6 +183,8 @@ describe("collaboration when someone joins", () => {
     await waitFor(() => {
       expect(h.elements.map((element) => element.id)).toEqual(["theirs"]);
     });
+    // the scene sent on joining throttles the next change for one interval
+    await new Promise((resolve) => setTimeout(resolve, COLLAB_UPDATE_INTERVAL));
     mocks.emitted.length = 0;
 
     // Two changes to it in a row: the first one is sent at once, the second
