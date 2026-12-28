@@ -10,4 +10,4 @@ The aliases live in three places:
 - `excalidraw-app/vite.config.mts` (`resolve.alias`)
 - `vitest.config.mts` (`resolve.alias`)
 
-When an upstream merge imports a Firebase function that is missing here, `yarn test:typecheck` fails. Add the function to the matching file.
+When an upstream merge imports a Firebase function that is missing here, `pnpm test:typecheck` fails. Add the function to the matching file.

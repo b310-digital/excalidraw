@@ -2,7 +2,7 @@
 
 exports[`<Excalidraw/> > <MainMenu/> > should render main menu with host menu items if passed from host 1`] = `
 <div
-  aria-labelledby="radix-:r79:"
+  aria-labelledby="radix-:r8e:"
   aria-orientation="vertical"
   class="dropdown-menu main-menu"
   data-align="start"
@@ -12,7 +12,7 @@ exports[`<Excalidraw/> > <MainMenu/> > should render main menu with host menu it
   data-state="open"
   data-testid="dropdown-menu"
   dir="ltr"
-  id="radix-:r7a:"
+  id="radix-:r8f:"
   role="menu"
   style="outline: none; --radix-dropdown-menu-content-transform-origin: var(--radix-popper-transform-origin); --radix-dropdown-menu-content-available-width: var(--radix-popper-available-width); --radix-dropdown-menu-content-available-height: var(--radix-popper-available-height); --radix-dropdown-menu-trigger-width: var(--radix-popper-anchor-width); --radix-dropdown-menu-trigger-height: var(--radix-popper-anchor-height); animation: none;"
   tabindex="-1"
@@ -138,7 +138,7 @@ exports[`<Excalidraw/> > <MainMenu/> > should render main menu with host menu it
 
 exports[`<Excalidraw/> > Test UIOptions prop > Test canvasActions > should render menu with default items when "UIOPtions" is "undefined" 1`] = `
 <div
-  aria-labelledby="radix-:rq:"
+  aria-labelledby="radix-:r34:"
   aria-orientation="vertical"
   class="dropdown-menu main-menu"
   data-align="start"
@@ -148,7 +148,7 @@ exports[`<Excalidraw/> > Test UIOptions prop > Test canvasActions > should rende
   data-state="open"
   data-testid="dropdown-menu"
   dir="ltr"
-  id="radix-:rr:"
+  id="radix-:r35:"
   role="menu"
   style="outline: none; --radix-dropdown-menu-content-transform-origin: var(--radix-popper-transform-origin); --radix-dropdown-menu-content-available-width: var(--radix-popper-available-width); --radix-dropdown-menu-content-available-height: var(--radix-popper-available-height); --radix-dropdown-menu-trigger-width: var(--radix-popper-anchor-width); --radix-dropdown-menu-trigger-height: var(--radix-popper-anchor-height); animation: none;"
   tabindex="-1"
@@ -594,10 +594,10 @@ exports[`<Excalidraw/> > Test UIOptions prop > Test canvasActions > should rende
           role="dialog"
         >
           <div
-            class="color-picker__top-picks"
+            class="color-picker__top-picks top-picks-dnd"
           >
             <button
-              class="color-picker__button active has-outline"
+              class="color-picker__button top-picks-dnd__pick active has-outline"
               data-testid="color-top-pick-#ffffff"
               data-top-pick-index="0"
               style="--swatch-color: #ffffff;"
@@ -609,7 +609,7 @@ exports[`<Excalidraw/> > Test UIOptions prop > Test canvasActions > should rende
               />
             </button>
             <button
-              class="color-picker__button has-outline"
+              class="color-picker__button top-picks-dnd__pick has-outline"
               data-testid="color-top-pick-#f8f9fa"
               data-top-pick-index="1"
               style="--swatch-color: #f8f9fa;"
@@ -621,7 +621,7 @@ exports[`<Excalidraw/> > Test UIOptions prop > Test canvasActions > should rende
               />
             </button>
             <button
-              class="color-picker__button has-outline"
+              class="color-picker__button top-picks-dnd__pick has-outline"
               data-testid="color-top-pick-#f5faff"
               data-top-pick-index="2"
               style="--swatch-color: #f5faff;"
@@ -633,7 +633,7 @@ exports[`<Excalidraw/> > Test UIOptions prop > Test canvasActions > should rende
               />
             </button>
             <button
-              class="color-picker__button has-outline"
+              class="color-picker__button top-picks-dnd__pick has-outline"
               data-testid="color-top-pick-#fffce8"
               data-top-pick-index="3"
               style="--swatch-color: #fffce8;"
@@ -645,7 +645,7 @@ exports[`<Excalidraw/> > Test UIOptions prop > Test canvasActions > should rende
               />
             </button>
             <button
-              class="color-picker__button has-outline"
+              class="color-picker__button top-picks-dnd__pick has-outline"
               data-testid="color-top-pick-#fdf8f6"
               data-top-pick-index="4"
               style="--swatch-color: #fdf8f6;"
@@ -661,7 +661,7 @@ exports[`<Excalidraw/> > Test UIOptions prop > Test canvasActions > should rende
             style="width: 1px; height: 1rem; margin: 0px auto;"
           />
           <button
-            aria-controls="radix-:r14:"
+            aria-controls="radix-:r3e:"
             aria-expanded="false"
             aria-haspopup="dialog"
             aria-label="Canvas background"

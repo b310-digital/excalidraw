@@ -2,23 +2,34 @@ FROM --platform=${BUILDPLATFORM} node:24.24.0@sha256:2eff7bfe375e165896a9398f15e
 
 WORKDIR /node/app
 
+# pnpm is provided by corepack, at the version pinned by "packageManager" in
+# package.json
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+RUN corepack enable
 
-FROM build as production_buildstage
+# only the files pnpm install needs, so the install layer below stays cached
+# until dependencies change. Collected automatically so that new workspace
+# packages from upstream need no change here.
+FROM build AS manifests
 
-COPY package.json yarn.lock ./
-COPY excalidraw-app/package.json ./excalidraw-app/
-COPY packages/excalidraw/package.json ./packages/excalidraw/
-COPY packages/common/package.json ./packages/common/
-COPY packages/element/package.json ./packages/element/
-COPY packages/math/package.json ./packages/math/
-COPY packages/fractional-indexing/package.json ./packages/fractional-indexing/
-COPY packages/laser-pointer/package.json ./packages/laser-pointer/
-COPY packages/utils/package.json ./packages/utils/
+COPY . .
+RUN find . -type f ! -name package.json ! -name pnpm-lock.yaml \
+    ! -name pnpm-workspace.yaml -delete \
+    && find . -type d -empty -delete
+
+FROM build AS production_buildstage
+
+COPY --from=manifests /node/app ./
 
 # do not ignore optional dependencies:
 # Error: Cannot find module @rollup/rollup-linux-x64-gnu
-RUN --mount=type=cache,target=/root/.cache/yarn \
-    npm_config_target_arch=${TARGETARCH} yarn --frozen-lockfile --network-timeout 600000
+#
+# the pnpm store lives in a cache mount, so packages are copied (not linked)
+# into node_modules
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
+    npm_config_target_arch=${TARGETARCH} pnpm install --frozen-lockfile \
+    --store-dir /pnpm/store --package-import-method copy \
+    --config.fetch-timeout=600000
 
 COPY . .
 
@@ -27,37 +38,39 @@ ARG NODE_ENV=production
 ARG VITE_APP_STORAGE_PORT=5011
 ARG VITE_APP_ROOM_PORT=5012
 
-RUN npm_config_target_arch=${TARGETARCH} yarn build:app:docker
+RUN npm_config_target_arch=${TARGETARCH} pnpm build:app:docker
 
 # The app is deployed as a bundle, so the image contains no package.json of its
-# packages and the SBOM scanner misses them. Yarn 1 has no sbom command, so
-# cyclonedx-npm reads the node_modules that yarn installed and writes the app
-# and its runtime dependencies to a CycloneDX file, which the scanner reads
-# from the image. npm reports a tree that yarn installed as invalid, so the
-# command ignores npm errors. strip-emails.jq removes the email addresses that
-# cyclonedx-npm copies from each package.json author, and fails the build if
-# one remains.
-# excalidraw-app imports the packages under packages/ through Vite aliases
-# and does not list them as dependencies, so the command also selects every
-# workspace under packages/. The examples/ workspaces are not part of the image.
-ARG CYCLONEDX_NPM_VERSION=7.0.1
-RUN apt-get update \
+# packages and the SBOM scanner misses them. pnpm sbom writes the app and its
+# runtime dependencies to a CycloneDX file, which the scanner reads from the
+# image.
+# excalidraw-app depends on the packages under packages/ as workspace:*
+# dependencies, and pnpm sbom does not follow them for a single package. The
+# filter excalidraw-app... selects the app and every workspace package it
+# depends on, so their dependencies appear in the SBOM too. The examples/
+# workspaces are not part of the image.
+# pnpm sbom reads the licenses from the store, so the command mounts the same
+# store cache as pnpm install. strip-emails.jq removes the email addresses
+# from the package metadata, and fails the build if one remains.
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
+    apt-get update \
  && apt-get install -y --no-install-recommends jq \
  && rm -rf /var/lib/apt/lists/* \
- && npx --yes @cyclonedx/cyclonedx-npm@${CYCLONEDX_NPM_VERSION} \
-  --omit dev --ignore-npm-errors \
-  --workspace excalidraw-app \
-  --workspace packages \
-  --spec-version 1.6 --mc-type application \
-  --output-file /tmp/excalidraw-app.cdx.json \
+ && pnpm --filter "excalidraw-app..." sbom \
+  --store-dir /pnpm/store \
+  --prod \
+  --sbom-format cyclonedx --sbom-spec-version 1.6 --sbom-type application \
+  --out /tmp/excalidraw-app.cdx.json \
  && jq -f .github/scripts/sbom/strip-emails.jq /tmp/excalidraw-app.cdx.json \
   > /node/app/excalidraw-app.cdx.json
 
-FROM --platform=${TARGETPLATFORM} nginx/nginx-unprivileged:1.30.9-alpine3.24-slim@sha256:169b069632fc542f6cee7a4bc7df2c50c27364faa26df14a0fbff44ea2092607 as production
+FROM nginx/nginx-unprivileged:1.30.9-alpine3.24-slim@sha256:68069c02fe0c6c463c156022a2f082488504adef547c2423e94e01e1d92646fd AS production
 
-# The base image contains zlib and busybox versions with CVE-2026-4738 and
-# CVE-2026-140044. Alpine 3.24 publishes the fixed packages, so upgrade only
-# those. Remove a package from the list once the base image contains its fix.
+# Alpine 3.24 publishes security fixes for zlib and busybox before the base
+# image contains them, so upgrade only those packages. A build cache reuses
+# this layer until the base image digest changes: update the digest above to
+# install a newer fix. Remove a package from the list once the base image
+# contains its fix.
 # The image runs as user 101 (nginx).
 USER root
 RUN apk upgrade --no-cache zlib busybox busybox-binsh ssl_client
@@ -67,13 +80,15 @@ USER 101
 # Defaults to 8080, the port of the unprivileged nginx image.
 ENV NGINX_PORT=8080
 
+# The template falls back to index.html for unknown paths, because
+# react-router-dom resolves the kits routes, such as /app, in the browser.
 COPY docker/default.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=production_buildstage /node/app/excalidraw-app/build /usr/share/nginx/html
 COPY --from=production_buildstage /node/app/excalidraw-app.cdx.json /usr/share/excalidraw/
 
 HEALTHCHECK CMD wget -q -O /dev/null http://127.0.0.1:${NGINX_PORT} || exit 1
 
-FROM build as development
+FROM build AS development
 
 # run as the unprivileged node user, remapped to the host user (see USER_UID/USER_GID
 # in .env.default), so files created in the mounted source tree belong to the host user

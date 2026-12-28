@@ -6,7 +6,7 @@ import { saveToHttpStorage } from "./httpStorage";
 
 import type Portal from "../collab/Portal";
 import type { Socket } from "socket.io-client";
-import type { SyncableExcalidrawElement } from ".";
+import type { SyncableExcalidrawElement } from "./syncable";
 import type { AppState } from "../../packages/excalidraw/types";
 
 // Mock environment variable

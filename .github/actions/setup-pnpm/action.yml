@@ -1,0 +1,32 @@
+name: Setup pnpm + Node
+description: Set up Node from .nvmrc and pnpm via corepack, restore the pnpm store cache, and run a frozen-lockfile install.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+      with:
+        node-version-file: .nvmrc
+
+    # corepack provides pnpm at the version in package.json's "packageManager"
+    - name: Enable pnpm
+      id: pnpm
+      shell: bash
+      env:
+        COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+      run: |
+        corepack enable
+        echo "version=$(pnpm -v)" >> "$GITHUB_OUTPUT"
+        echo "store=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+    - uses: actions/cache@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5
+      with:
+        path: ${{ steps.pnpm.outputs.store }}
+        # a new pnpm version starts with its own cache
+        key: pnpm-${{ steps.pnpm.outputs.version }}-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: |
+          pnpm-${{ steps.pnpm.outputs.version }}-store-${{ runner.os }}-
+
+    - name: Install
+      shell: bash
+      run: pnpm install --frozen-lockfile

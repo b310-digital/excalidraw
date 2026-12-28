@@ -2,6 +2,7 @@
   "labels": {
     "signUp": "Registrieren",
     "signIn": "Anmelden",
+    "upgrade": "Upgrade",
     "paste": "Einfügen",
     "pasteAsPlaintext": "Als unformatierten Text einfügen",
     "pasteCharts": "Diagramme einfügen",
@@ -114,6 +115,8 @@
     "collaborators": "Mitarbeitende",
     "you": "Du",
     "toggleGrid": "Raster umschalten",
+    "minimap": "Minikarte",
+    "zoom": "Zoom",
     "addToLibrary": "Zur Bibliothek hinzufügen",
     "removeFromLibrary": "Aus Bibliothek entfernen",
     "libraryLoadingMessage": "Lade Bibliothek…",
@@ -184,11 +187,14 @@
     "zoomToFit": "Zoom auf alle Elemente anpassen",
     "installPWA": "Excalidraw lokal installieren (PWA)",
     "autoResize": "Automatische Textgrößenanpassung",
+    "toggleAutoResize": "Automatische Textgrößenanpassung umschalten",
     "imageCropping": "Bild zuschneiden",
     "unCroppedDimension": "Originalgröße",
     "copyElementLink": "Link zum Objekt kopieren",
     "linkToElement": "Link zum Objekt",
     "wrapSelectionInFrame": "Auswahl in Rahmen einbetten",
+    "removeFrame": "Rahmen entfernen",
+    "toggleWrap": "Auswahl einbetten oder herauslösen",
     "tab": "Tab",
     "shapeSwitch": "Form wechseln",
     "preferences": "Einstellungen",
@@ -198,9 +204,16 @@
     "boxSelectionOverlap": "Überlappen",
     "arrowBinding": "Pfeilbindung",
     "midpointSnapping": "An Mittelpunkten einrasten",
+    "showHints": "Werkzeugleisten-Hinweise",
     "inputDevice": "Eingabe",
     "inputDeviceTrackpad": "Trackpad",
-    "inputDeviceMouse": "Maus"
+    "inputDeviceMouse": "Maus",
+    "tryExcalidrawPlus": "Excalidraw+ ausprobieren",
+    "plusFreeTrial": "14 Tage kostenlos testen",
+    "addSelectionToLibrary": "Auswahl zur Bibliothek hinzufügen",
+    "arrange": "Anordnen",
+    "convertToPieSlice": "In Kreissegment umwandeln",
+    "zoomToFitEnlarge": "Auf alle Elemente zoomen (vergrößern)"
   },
   "elementLink": {
     "title": "Link zum Objekt",
@@ -244,12 +257,14 @@
     "zoomIn": "Vergrößern",
     "zoomOut": "Verkleinern",
     "resetZoom": "Zoom zurücksetzen",
+    "zoomToFit": "Auf alle Elemente zoomen",
     "menu": "Menü",
     "done": "Fertig",
     "edit": "Bearbeiten",
     "undo": "Rückgängig machen",
     "redo": "Wiederholen",
     "resetLibrary": "Bibliothek zurücksetzen",
+    "reset": "Zurücksetzen",
     "createNewRoom": "Neuen Raum erstellen",
     "fullScreen": "Vollbildanzeige",
     "darkMode": "Dunkles Design",
@@ -290,7 +305,8 @@
     "removeItemsFromsLibrary": "{{count}} Element(e) aus der Bibliothek löschen?",
     "invalidEncryptionKey": "Verschlüsselungsschlüssel muss 22 Zeichen lang sein. Die Live-Zusammenarbeit ist deaktiviert.",
     "collabOfflineWarning": "Keine Internetverbindung verfügbar.\nDeine Änderungen werden nicht gespeichert!",
-    "localStorageQuotaExceeded": "Browserspeicher voll. Änderungen werden nicht gespeichert."
+    "localStorageQuotaExceeded": "Browserspeicher voll. Änderungen werden nicht gespeichert.",
+    "collabNewerVersion": "Eine Person nutzt eine neuere Version von Excalidraw. Lade die Seite neu, um weiter gemeinsam zu arbeiten."
   },
   "errors": {
     "unsupportedFileType": "Nicht unterstützter Dateityp.",
@@ -386,6 +402,7 @@
     "autoshape": "Zeichne Rechtecke, Kreise, Rauten, Linien und Pfeile",
     "text_selected": "Doppelklicken oder {{shortcut}} drücken, um Text zu bearbeiten",
     "text_editing": "Drücke {{shortcut_1}} oder {{shortcut_2}}, um die Bearbeitung abzuschließen",
+    "toggleTextAutoResize": "{{shortcut}} zum Umschalten der automatischen Textgrößenanpassung",
     "linearElementMulti": "Klicke auf den letzten Punkt oder drücke {{shortcut_1}} oder {{shortcut_2}} zum Abschließen",
     "lockAngle": "Halte {{shortcut}} gedrückt, um den Winkel einzuschränken",
     "resize": "Halte {{shortcut_1}} gedrückt, um die Proportionen beizubehalten.\n{{shortcut_2}} gedrückt halten, um von der Mitte aus zu skalieren",
@@ -401,6 +418,7 @@
     "bindTextToElement": "{{shortcut}} zum Hinzufügen von Text",
     "createFlowchart": "{{shortcut}} zum Erstellen eines Flussdiagramms",
     "deepBoxSelect": "Halte {{shortcut}} gedrückt für Tiefenauswahl und um Ziehen zu verhindern",
+    "cycleSelection": "Halte {{shortcut}} gedrückt und klicke, um nacheinander überlappende Elemente auszuwählen, oder ziehe zum Duplizieren",
     "eraserRevert": "Halte {{shortcut}} gedrückt, um zum Löschen markierte Elemente wiederherzustellen",
     "firefox_clipboard_write": "Diese Funktion kann wahrscheinlich aktiviert werden, indem die Einstellung \"dom.events.asyncClipboard.clipboardItem\" auf \"true\" gesetzt wird. Um die Browsereinstellungen in Firefox zu ändern, besuche die Seite \"about:config\".",
     "disableSnapping": "Halte {{shortcut}} gedrückt, um Einrasten zu deaktivieren",
@@ -533,10 +551,12 @@
       "darkMode": "Dunkler Modus",
       "embedScene": "Szene einbetten",
       "scale": "Skalierung",
-      "padding": "Abstand"
+      "padding": "Abstand",
+      "yourDisplay": "dein Bildschirm"
     },
     "tooltip": {
-      "embedScene": "Die Zeichnungsdaten werden in der exportierten PNG/SVG-Datei gespeichert, sodass die Szene daraus wiederhergestellt werden kann.\nDadurch wird die exportierte Datei größer."
+      "embedScene": "Die Zeichnungsdaten werden in der exportierten PNG/SVG-Datei gespeichert, sodass die Szene daraus wiederhergestellt werden kann.\nDadurch wird die exportierte Datei größer.",
+      "scaleMatchesDisplay": "Entspricht der Skalierung deines Bildschirms ({{percent}} %), das Bild sieht also aus wie deine Zeichenfläche bei 100 % Zoom."
     },
     "title": {
       "exportToPng": "Als PNG exportieren",
@@ -568,7 +588,11 @@
     "version": "Version",
     "versionCopy": "Zum Kopieren klicken",
     "versionNotAvailable": "Version nicht verfügbar",
-    "width": "Breite"
+    "width": "Breite",
+    "arcSweep": "Bogen",
+    "arcStart": "Start",
+    "arcShowInDegrees": "{{property}} (klicken für Grad)",
+    "arcShowInPercent": "{{property}} (klicken für Prozent)"
   },
   "toast": {
     "addedToLibrary": "Zur Bibliothek hinzugefügt",
@@ -583,7 +607,11 @@
     "pasteAsSingleElement": "Verwende {{shortcut}} , um als einzelnes Element\neinzufügen oder in einen existierenden Texteditor einzufügen",
     "unableToEmbed": "Einbetten dieser URL ist derzeit nicht zulässig. Erstelle einen Issue auf GitHub, um die URL freigeben zu lassen",
     "unrecognizedLinkFormat": "Der eingebettete Link stimmt nicht mit dem erwarteten Format überein. Bitte versuche, den Einbettungs-Code der Quellseite einzufügen",
-    "elementLinkCopied": "Link in Zwischenablage kopiert"
+    "elementLinkCopied": "Link in Zwischenablage kopiert",
+    "pastedAsSingleText": "Als ein einzelnes Textelement eingefügt.",
+    "splitIntoTextElements": "In einzelne Textelemente aufteilen",
+    "pastedAsTextElements": "Als einzelne Textelemente eingefügt.",
+    "pasteAsSingleText": "Als ein einzelnes Textelement einfügen"
   },
   "colors": {
     "transparent": "Transparent",
@@ -660,15 +688,27 @@
       }
     }
   },
+  "fileDrop": {
+    "replace": "Ablegen, um den Inhalt zu ersetzen",
+    "add": "Ablegen, um zur Zeichenfläche hinzuzufügen",
+    "importLibrary": "Ablegen, um die Bibliothek zu importieren",
+    "replaceHint": "Halte <shift>Umschalt</shift> gedrückt, um den vorhandenen Inhalt zu behalten",
+    "keepHint": "Dein vorhandener Inhalt bleibt erhalten",
+    "libraryHint": "Bibliotheksdateien werden der Bibliothek hinzugefügt",
+    "replacedToast": "Inhalt ersetzt. {{shortcut}} zum Rückgängigmachen"
+  },
   "mermaid": {
     "title": "Mermaid zu Excalidraw",
     "button": "Einfügen",
-    "description": "Derzeit werden nur <flowchartLink>Flussdiagramme</flowchartLink>, <sequenceLink>Sequenzdiagramme</sequenceLink>, <classLink>Klassendiagramme</classLink> und <erdLink>Entity-Relationship-Diagramme</erdLink> unterstützt. Die anderen Typen werden als Bild in Excalidraw dargestellt.",
+    "description": "<flowchartLink>Flussdiagramme</flowchartLink>, <sequenceLink>Sequenzdiagramme</sequenceLink>, <classLink>Klassendiagramme</classLink>, <stateLink>Zustandsdiagramme</stateLink>, <erdLink>Entity-Relationship-Diagramme</erdLink>, <ganttLink>Gantt-Diagramme</ganttLink>, <quadrantLink>Quadrantendiagramme</quadrantLink> und <timelineLink>Zeitleisten</timelineLink> werden in Excalidraw-Elemente umgewandelt. Andere Typen werden als Bild eingefügt.",
     "syntax": "Mermaid-Syntax",
     "preview": "Vorschau",
     "label": "Mermaid",
     "inputPlaceholder": "Mermaid-Diagrammdefinition hier eingeben...",
-    "autoFixAvailable": "Automatische Korrektur verfügbar"
+    "autoFixAvailable": "Automatische Korrektur verfügbar",
+    "loadError": "Mermaid konnte nicht geladen werden. Überprüfe deine Internetverbindung und versuche es erneut.",
+    "loadErrorReload": "Mermaid konnte nicht geladen werden. Lade die Seite neu, um es erneut zu versuchen.",
+    "reload": "Erneut laden"
   },
   "ttd": {
     "error": "Fehler!"
@@ -725,7 +765,19 @@
     },
     "sceneFonts": "In dieser Szene",
     "availableFonts": "Verfügbare Schriftarten",
-    "empty": "Keine Schriftarten gefunden"
+    "empty": "Keine Schriftarten gefunden",
+    "topPicksTip": "Tipp: Ziehe eine Schriftart auf deine Top Picks um sie anzupinnen",
+    "resetTopPicks": "Zurücksetzen auf die Standard Top Picks",
+    "favoriteFonts": "Favoriten",
+    "loadMore": "Weitere Schriftarten durchsuchen",
+    "loadingMore": "Lädt…",
+    "searchForMore": "Nutze die Suche für weitere",
+    "addToFavorites": "Zu Favoriten ziehen",
+    "removeFromFavorites": "Favorit entfernen",
+    "searchResults": "Suchergebnisse",
+    "moreResults": "+{{count}} weitere, tippe weiter, um einzugrenzen",
+    "didYouMean": "Meintest du…",
+    "searching": "Suche läuft…"
   },
   "userList": {
     "empty": "Keine Benutzer gefunden",
@@ -763,5 +815,16 @@
     "spacebar": "Leertaste",
     "delete": "Löschen",
     "mmb": "Mausrad"
+  },
+  "promoBanner": {
+    "presentations": "Präsentieren",
+    "mcp": "Zeichne mit KI",
+    "comments": "Kommentieren",
+    "teams": "Teamarbeit",
+    "voiceChat": "Sprachchat",
+    "withExcalidrawPlus": "mit Excalidraw+",
+    "excalidrawPlusMcp": "Excalidraw+ MCP",
+    "cli": "Excalidraw CLI",
+    "cliTagline": "für Mensch & KI"
   }
 }

@@ -21,7 +21,7 @@ describe("Collab load error surfaces dialog and warning (TDD)", () => {
     };
 
     vi.doMock("../excalidraw-app/data/config", () => ({
-      getStorageBackend: async () => fakeBackend,
+      getStorageBackend: () => fakeBackend,
       storageBackend: fakeBackend,
     }));
 
