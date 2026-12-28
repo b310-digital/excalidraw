@@ -18,6 +18,7 @@ For privacy reasons, the kits branch allows no live dependency on external servi
 - Social links: the X, Discord and YouTube commands are removed. The GitHub link points to `kitsteam/excalidraw`.
 - Sentry: `build:app:docker` builds with `VITE_APP_DISABLE_SENTRY=true`.
 - Firebase: not installed, see the storage backend section below.
+- Vercel: the branch has no `vercel.json`. A release builds a Docker image and publishes it to `ghcr.io` (`.github/workflows/release.yml`). The workflows contact GitHub, Docker Hub, the npm registry and the pinned Syft image only.
 
 When merging upstream, check new code for requests to other hosts, such as `fetch`, `<link>`, `<script>`, `import()` from a URL, font or image CDNs, analytics and telemetry. Disable or remove each one. Never add a dependency that loads code or data from a third-party host at runtime.
 
