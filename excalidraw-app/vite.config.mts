@@ -240,7 +240,7 @@ export default defineConfig(({ mode }) => {
     },
     plugins: [
       Sitemap({
-        hostname: "https://excalidraw.com",
+        hostname: "https://draw.kits.app",
         outDir: "build",
         exclude: ["/404"],
         changefreq: "monthly",

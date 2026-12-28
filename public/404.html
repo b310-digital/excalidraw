@@ -187,32 +187,6 @@
         border-radius: 0.25rem;
       }
 
-      nav {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.5rem 0.75rem;
-        margin-top: 1.5rem;
-        font-size: 0.9375rem;
-      }
-
-      nav span {
-        color: var(--text-muted);
-        opacity: 0.6;
-      }
-
-      nav a {
-        color: var(--text-muted);
-        text-decoration: none;
-        transition: color 0.15s;
-      }
-
-      nav a:hover {
-        color: var(--primary);
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
-      }
-
       main > * {
         animation: rise 0.5s ease-out backwards;
       }
@@ -318,34 +292,6 @@
       </h1>
       <p>There is nothing at this address.</p>
       <a class="button" href="/">Open Excalidraw</a>
-      <nav aria-label="More from Excalidraw">
-        <a
-          href="https://plus.excalidraw.com?utm_source=excalidraw&amp;utm_medium=app&amp;utm_content=404"
-          >Excalidraw+</a
-        >
-        <span aria-hidden="true">•</span>
-        <a
-          href="https://plus.excalidraw.com/docs?utm_source=excalidraw&amp;utm_medium=app&amp;utm_content=404"
-          >Documentation</a
-        >
-        <span aria-hidden="true">•</span>
-        <a
-          href="https://plus.excalidraw.com/docs/mcp?utm_source=excalidraw&amp;utm_medium=app&amp;utm_content=404"
-          >MCP</a
-        >
-        <span aria-hidden="true">•</span>
-        <a href="https://github.com/excalidraw/cli">CLI</a>
-      </nav>
     </main>
-    <!-- 100% privacy friendly analytics (same as the editor) -->
-    <script>
-      // only on excalidraw.com, not on previews or self-hosted builds
-      if (window.location.hostname === "excalidraw.com") {
-        var scriptEle = document.createElement("script");
-        scriptEle.src = "https://scripts.simpleanalyticscdn.com/latest.js";
-        scriptEle.async = true;
-        document.body.appendChild(scriptEle);
-      }
-    </script>
   </body>
 </html>

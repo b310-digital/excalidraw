@@ -16,7 +16,8 @@ For privacy reasons, the kits branch allows no live dependency on external servi
 - AI features: `aiEnabled={false}` in `excalidraw-app/App.tsx`.
 - Excalidraw+: the promo banner and the Excalidraw+ commands are removed. The overwrite dialog offers the Excalidraw+ export only when `VITE_APP_PLUS_LP` is set.
 - Library publishing: the "Publish" entry in the library menu and its dialog are removed, because the form sent the library and the author's details to an Excalidraw cloud function.
-- Social links: the X, Discord and YouTube commands are removed. The GitHub link points to `kitsteam/excalidraw`.
+- Social links: the X, Discord and YouTube links are removed, also from the help dialog. The Brave warning names Discord without a link, so that the translations stay as upstream ships them. GitHub links, including the issue links on the crash screen and in the Brave warning, point to `kitsteam/excalidraw`.
+- Excalidraw+ redirect: the script in `excalidraw-app/index.html` that redirected to `app.excalidraw.com` is removed, and the encryption icon links nowhere.
 - Sentry: `build:app:docker` builds with `VITE_APP_DISABLE_SENTRY=true`.
 - Firebase: not installed, see the storage backend section below.
 - Vercel: the branch has no `vercel.json`. A release builds a Docker image and publishes it to `ghcr.io` (`.github/workflows/release.yml`). The workflows contact GitHub, Docker Hub, the npm registry and the pinned Syft image only.
