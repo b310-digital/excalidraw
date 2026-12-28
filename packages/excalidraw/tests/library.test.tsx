@@ -255,6 +255,64 @@ describe("library menu", () => {
   });
 });
 
+describe("library menu without the public library", () => {
+  it("should not mention the public repository when the library is empty", async () => {
+    const { container } = await render(<Excalidraw />);
+    await act(() => h.app.library.resetLibrary());
+    act(() => {
+      h.setState({ openSidebar: { name: "default", tab: "library" } });
+    });
+
+    await waitFor(() =>
+      expect(
+        container.querySelector(".library-menu-items__no-items__hint")
+          ?.textContent,
+      ).toBe("Select an item on canvas to add it here."),
+    );
+  });
+
+  it("should not offer to publish selected items", async () => {
+    const { container } = await render(<Excalidraw />);
+    await act(() =>
+      h.app.library.updateLibrary({
+        libraryItems: [
+          {
+            id: "wall",
+            status: "unpublished",
+            created: 1,
+            elements: [API.createElement({ type: "rectangle", id: "wall" })],
+          },
+        ],
+        openLibraryMenu: true,
+      }),
+    );
+    const itemDragger = await waitFor(() => {
+      const dragger = container.querySelector(".library-unit__dragger");
+      expect(dragger).not.toBeNull();
+      return dragger!;
+    });
+    fireEvent.click(itemDragger, { shiftKey: true });
+    await waitFor(() =>
+      expect(container.querySelector(".library-unit--selected")).not.toBe(null),
+    );
+
+    const menuButton = container.querySelector(
+      ".library-menu-dropdown-container .dropdown-menu-button",
+    )!;
+    fireEvent.click(menuButton);
+    const menu = await waitFor(() => {
+      const element = document.querySelector<HTMLElement>(".library-menu");
+      expect(element).not.toBeNull();
+      return element!;
+    });
+    expect(queryByTestId(menu, "lib-dropdown--export")).not.toBeNull();
+    expect(menu.textContent).not.toMatch(/publish/i);
+
+    // the open state is shared between renders
+    fireEvent.click(menuButton);
+  });
+});
+
 describe("library menu Escape (undocked sidebar)", () => {
   const openLibraryWithItems = async () => {
     const { container } = await render(<Excalidraw />);
