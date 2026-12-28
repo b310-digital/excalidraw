@@ -10,7 +10,6 @@ interface ImportMetaEnv {
   VITE_APP_BACKEND_V2_POST_URL: string;
 
   VITE_APP_LIBRARY_URL: string;
-  VITE_APP_LIBRARY_BACKEND: string;
 
   // collaboration WebSocket server (https: string
   VITE_APP_WS_SERVER_URL: string;

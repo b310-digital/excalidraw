@@ -15,6 +15,7 @@ For privacy reasons, the kits branch allows no live dependency on external servi
 - Google Fonts: the font resolver (`excalidraw-app/data/googleFonts.tsx`) is removed, so `<Excalidraw>` gets no `fontProviders`. The `preconnect` links to `fonts.googleapis.com` and `fonts.gstatic.com` in `excalidraw-app/index.html` stay commented out. Fonts ship with the bundle.
 - AI features: `aiEnabled={false}` in `excalidraw-app/App.tsx`.
 - Excalidraw+: the promo banner and the Excalidraw+ commands are removed. The overwrite dialog offers the Excalidraw+ export only when `VITE_APP_PLUS_LP` is set.
+- Library publishing: the "Publish" entry in the library menu and its dialog are removed, because the form sent the library and the author's details to an Excalidraw cloud function.
 - Social links: the X, Discord and YouTube commands are removed. The GitHub link points to `kitsteam/excalidraw`.
 - Sentry: `build:app:docker` builds with `VITE_APP_DISABLE_SENTRY=true`.
 - Firebase: not installed, see the storage backend section below.
