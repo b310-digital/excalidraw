@@ -8,7 +8,7 @@ Write the same file locally, without the licenses that only the installed store 
 
 ```bash
 pnpm --filter "excalidraw-app..." sbom --prod --lockfile-only \
-  --sbom-format cyclonedx --sbom-spec-version 1.6 --sbom-type application \
+  --sbom-format cyclonedx --sbom-type application \
   --out excalidraw-app.cdx.json
 ```
 

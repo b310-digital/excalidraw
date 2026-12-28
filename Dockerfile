@@ -59,7 +59,7 @@ RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
  && pnpm --filter "excalidraw-app..." sbom \
   --store-dir /pnpm/store \
   --prod \
-  --sbom-format cyclonedx --sbom-spec-version 1.6 --sbom-type application \
+  --sbom-format cyclonedx --sbom-type application \
   --out /tmp/excalidraw-app.cdx.json \
  && jq -f .github/scripts/sbom/strip-emails.jq /tmp/excalidraw-app.cdx.json \
   > /node/app/excalidraw-app.cdx.json
