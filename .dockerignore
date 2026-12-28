@@ -6,13 +6,15 @@
 !.prettierrc
 !excalidraw-app/
 !package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
 !public/
 !packages/
 !scripts/
 !tsconfig.json
-!yarn.lock
 !docker/default.conf.template
-!.github/scripts/sbom/strip-emails.jq
+!.github/scripts/sbom
+
 # keep (sub)sub directories at the end to exclude from explicit included
 # e.g. ./packages/excalidraw/{dist,node_modules}
 **/build

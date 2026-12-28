@@ -16,7 +16,12 @@ import {
 
 import { getFrameChildren } from "@excalidraw/element";
 
-import { updateBindings } from "@excalidraw/element";
+import {
+  getFrameArrowIdsToReattach,
+  moveFrameArrows,
+  removeArrowsWithoutEndInFrame,
+  updateBindings,
+} from "@excalidraw/element";
 import { DRAGGING_THRESHOLD } from "@excalidraw/common";
 
 import type { Radians } from "@excalidraw/math";
@@ -27,7 +32,7 @@ import type {
   NonDeletedExcalidrawElement,
 } from "@excalidraw/element/types";
 
-import type { Scene } from "@excalidraw/element";
+import type { RenderEnvironment, Scene } from "@excalidraw/element";
 
 import type { AppState } from "../../types";
 
@@ -37,6 +42,8 @@ export type StatsInputProperty =
   | "width"
   | "height"
   | "angle"
+  | "arcSweep"
+  | "arcStart"
   | "fontSize"
   | "gridStep";
 
@@ -53,10 +60,9 @@ export const isPropertyEditable = (
   return true;
 };
 
-export const getStepSizedValue = (value: number, stepSize: number) => {
-  const v = value + stepSize / 2;
-  return v - (v % stepSize);
-};
+/** the multiple of the step that's closest to the value (the larger of two) */
+export const getStepSizedValue = (value: number, stepSize: number) =>
+  Math.floor((value + stepSize / 2) / stepSize) * stepSize;
 
 export type AtomicUnit = Record<string, true>;
 export const getElementsInAtomicUnit = (
@@ -119,6 +125,8 @@ export const moveElement = (
   appState: AppState,
   originalElementsMap: ElementsMap,
   shouldInformMutation = true,
+  /** measures the labels of the bound arrows the move moves */
+  renderEnvironment?: RenderEnvironment,
 ) => {
   if (
     isBindingElement(originalElement) &&
@@ -167,7 +175,7 @@ export const moveElement = (
     },
     { informMutation: shouldInformMutation, isDragging: false },
   );
-  updateBindings(latestElement, scene, appState);
+  updateBindings(latestElement, scene, appState, { renderEnvironment });
 
   const boundTextElement = getBoundTextElement(
     originalElement,
@@ -191,10 +199,15 @@ export const moveElement = (
       originalElementsMap,
       originalElement.id,
     );
+    const frameArrowIds = getFrameArrowIdsToReattach([
+      originalElement,
+      ...originalChildren,
+    ]);
     originalChildren.forEach((child) => {
       const latestChildElement = elementsMap.get(child.id);
 
-      if (!latestChildElement) {
+      // moved with their frame once the rest has (below)
+      if (!latestChildElement || frameArrowIds.has(child.id)) {
         return;
       }
 
@@ -227,9 +240,20 @@ export const moveElement = (
       );
       updateBindings(latestChildElement, scene, appState, {
         simultaneouslyUpdated: getNonDeletedElements(originalChildren),
+        renderEnvironment,
       });
     });
+    moveFrameArrows(frameArrowIds, { x: changeInX, y: changeInY }, scene, {
+      originalElements: originalElementsMap,
+      renderEnvironment,
+    });
   }
+
+  // a moved arrow's ends may have left its frame
+  removeArrowsWithoutEndInFrame(
+    [latestElement],
+    scene.getNonDeletedElementsMap(),
+  );
 };
 
 export const getAtomicUnits = (

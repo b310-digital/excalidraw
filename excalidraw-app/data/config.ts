@@ -38,7 +38,7 @@ const storageBackends = new Map<string, StorageBackend>()
 
 export let storageBackend: StorageBackend | null = null;
 
-export async function getStorageBackend() {
+export function getStorageBackend(): StorageBackend {
   if (storageBackend) {
     return storageBackend;
   }

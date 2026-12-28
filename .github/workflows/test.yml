@@ -6,16 +6,21 @@ on:
     branches:
       - master
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
-      - name: Setup Node.js
-        uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6
-        with:
-          node-version-file: .nvmrc
-      - name: Install and test
-        run: |
-          yarn install
-          yarn test:app
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: Setup pnpm + Node
+        id: setup
+        uses: ./.github/actions/setup-pnpm
+      # all tests, failing below the coverage thresholds in vitest.config.mts
+      - name: Test with coverage
+        run: pnpm test:coverage
