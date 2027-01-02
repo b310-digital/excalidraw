@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://excalidraw.com/sitemap.xml
+Sitemap: https://draw.kits.app/sitemap.xml

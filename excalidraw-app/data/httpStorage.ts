@@ -35,8 +35,35 @@ import type { RemoteExcalidrawElement } from "../../packages/excalidraw/data/rec
 import type { StoredScene } from "./StorageBackend";
 import type { Socket } from "socket.io-client";
 
+const apiPath = "/api/v2";
+const scenePath = "/scenes/";
+export const sceneApiPath = apiPath + scenePath;
+
+export const createServerUrl = (
+  targetSubdomain: string,
+  postFix?: string,
+): string => {
+  const hostArray = window.location.host.split(".");
+  const protocol = `${window.location.protocol}//`;
+  if (hostArray.length === 1) {
+    console.warn("localhost does not work for URL_PART_NAME variables");
+  }
+
+  // Kits domains for excali start with draw
+  const subdomain = hostArray[0].replace("draw", targetSubdomain);
+
+  return `${protocol}${subdomain}.${hostArray
+    .slice(1, hostArray.length)
+    .join(".")}${postFix ? postFix : ""}`;
+};
+
 const HTTP_STORAGE_BACKEND_URL = import.meta.env
-  .VITE_APP_HTTP_STORAGE_BACKEND_URL;
+  .VITE_APP_HTTP_STORAGE_BACKEND_URL_PART_NAME
+  ? createServerUrl(
+      import.meta.env.VITE_APP_HTTP_STORAGE_BACKEND_URL_PART_NAME,
+      apiPath,
+    )
+  : `${import.meta.env.VITE_APP_HTTP_STORAGE_BACKEND_URL}${apiPath}`;
 const SCENE_VERSION_LENGTH_BYTES = 4;
 
 const httpStorageSceneVersionCache = new WeakMap<Socket, number>();

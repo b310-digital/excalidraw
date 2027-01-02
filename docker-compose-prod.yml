@@ -18,8 +18,7 @@ services:
     container_name: excalidraw
     restart: always
     ports:
-      - "${PROD_APP_PORT:-5010}:8080"
-    healthcheck:
-      disable: true
+      - "${PROD_APP_PORT:-5010}:3000"
     environment:
       - NODE_ENV=production
+      - NGINX_PORT=3000

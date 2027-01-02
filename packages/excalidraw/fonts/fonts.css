@@ -3,33 +3,43 @@
 /* WARN: The following content is replaced during excalidraw-app build  */
 
 @font-face {
-  font-family: "Assistant";
-  src: url(../fonts/Assistant/Assistant-Regular.woff2) format("woff2");
+  font-family: "FiraSans";
+  src: url("FiraSans-Regular.otf") format("opentype");
   font-weight: 400;
-  style: normal;
+  font-style: normal;
   display: swap;
 }
 
 @font-face {
-  font-family: "Assistant";
-  src: url(../fonts/Assistant/Assistant-Medium.woff2) format("woff2");
+  font-family: "FiraSans";
+  src: url("FiraSans-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  display: swap;
+}
+
+/* Fira Sans - Medium is currently not available */
+/* @font-face {
+  font-family: "FiraSans";
+  src: url("FiraSans-Medium.otf") format("opentype");
   font-weight: 500;
-  style: normal;
+  font-style: normal;
   display: swap;
-}
+} */
 
-@font-face {
-  font-family: "Assistant";
-  src: url(../fonts/Assistant/Assistant-SemiBold.woff2) format("woff2");
+/* Fira Sans - Semi Bold is currently not available */
+/* @font-face {
+  font-family: "FiraSans";
+  src: url("FiraSans-SemiBold.otf") format("opentype");
   font-weight: 600;
-  style: normal;
+  font-style: normal;
   display: swap;
-}
+} */
 
 @font-face {
-  font-family: "Assistant";
-  src: url(../fonts/Assistant/Assistant-Bold.woff2) format("woff2");
+  font-family: "FiraSans";
+  src: url("FiraSans-Bold.otf") format("opentype");
   font-weight: 700;
-  style: normal;
+  font-style: normal;
   display: swap;
 }

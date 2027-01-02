@@ -1,0 +1,34 @@
+/* http://www.eaglefonts.com/fg-virgil-ttf-131249.htm */
+@font-face {
+  font-family: "Virgil";
+  src: url("Virgil.woff2");
+  font-display: swap;
+}
+
+/* https://github.com/microsoft/cascadia-code */
+@font-face {
+  font-family: "Cascadia";
+  src: url("Cascadia.woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FiraSans";
+  src: url("FiraSans-Regular.otf") format("opentype");
+  font-weight: 400 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "FiraSans";
+  src: url("FiraSans-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "FiraSans";
+  src: url("FiraSans-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+}

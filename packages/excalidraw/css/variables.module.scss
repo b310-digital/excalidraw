@@ -34,7 +34,7 @@ $color-blue-8: #1971c2;
 @mixin toolbarButtonColorStates {
   &.fillable {
     &.ToolIcon_type_toggle.ToolIcon--checked .ToolIcon__icon {
-      --icon-fill-color: var(--color-on-primary-container);
+      --icon-fill-color: #{#fff};
 
       svg {
         fill: var(--icon-fill-color);
@@ -43,11 +43,11 @@ $color-blue-8: #1971c2;
   }
 
   &.ToolIcon_type_toggle.ToolIcon--checked .ToolIcon__icon {
-    background: var(--color-surface-primary-container);
-    --keybinding-color: var(--color-on-primary-container);
+    background: var(--color-primary-light);
+    --keybinding-color: #{#fff};
 
     svg {
-      color: var(--color-on-primary-container);
+      color: #{#fff};
     }
   }
 
@@ -63,7 +63,7 @@ $color-blue-8: #1971c2;
 
     &:active {
       background: var(--button-hover-bg);
-      border: 1px solid var(--button-active-border);
+      border: 1px solid var(--color-primary-darkest);
 
       svg {
         color: var(--color-on-primary-container);
@@ -118,7 +118,7 @@ $color-blue-8: #1971c2;
   border-radius: var(--border-radius-lg);
   cursor: pointer;
   background-color: var(--button-bg, var(--island-bg-color));
-  color: var(--button-color, var(--color-on-surface));
+  color: var(--button-color, var(--text-primary-color));
   font-family: var(--ui-font);
 
   svg {
@@ -127,7 +127,7 @@ $color-blue-8: #1971c2;
   }
 
   &:hover {
-    background-color: var(--button-hover-bg, var(--island-bg-color));
+    background-color: var(--button-hover-border, var(--default-border-color));
     border-color: var(
       --button-hover-border,
       var(--button-border, var(--default-border-color))
@@ -146,23 +146,23 @@ $color-blue-8: #1971c2;
   &.active,
   &.ToolIcon--checked {
     background-color: var(
-      --button-selected-bg,
+      --color-primary-light,
       var(--color-surface-primary-container)
     );
     border-color: var(
-      --button-selected-border,
+      --color-primary-light,
       var(--color-surface-primary-container)
     );
 
     &:hover {
       background-color: var(
-        --button-selected-hover-bg,
+        --color-primary-light,
         var(--color-surface-primary-container)
       );
     }
 
     svg {
-      color: var(--button-color, var(--color-on-primary-container));
+      color: var(--button-color-active, var(--color-primary-darker));
     }
   }
 
@@ -231,6 +231,7 @@ $color-blue-8: #1971c2;
     border-color: var(--color-primary-hover);
     box-shadow: 0 0 0 1px var(--color-primary-hover);
   }
+
   &.is-current-user {
     cursor: auto;
   }

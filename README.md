@@ -69,6 +69,24 @@ This will start excalidraw on your configured `PROD_APP_PORT` (default `5010`). 
 
 Hint: If you want to override things in comparison to your dev environment, just create an (optional) .env.production.local and define changed variables.
 
+#### Service URLs
+
+The frontend finds the storage backend and the collab server in one of two ways, set in `.env.production`:
+
+- **Subdomains (default)**: `VITE_APP_HTTP_STORAGE_BACKEND_URL_PART_NAME` and `VITE_APP_HTTP_STORAGE_WS_URL_PART_NAME` replace `draw` in the hostname of the frontend. With the defaults, `draw.example.org` uses `draw-backend.example.org` and `draw-room.example.org`. A reverse proxy has to route the three hostnames to the containers. This mode does not work on plain `localhost`.
+- **Fixed URLs**: leave both variables empty to use the URLs below, for example to run the stack on `localhost` without a reverse proxy:
+
+```
+VITE_APP_HTTP_STORAGE_BACKEND_URL_PART_NAME=
+VITE_APP_HTTP_STORAGE_WS_URL_PART_NAME=
+VITE_APP_HTTP_STORAGE_BACKEND_URL=http://localhost:5011
+VITE_APP_BACKEND_V2_GET_URL=http://localhost:5011
+VITE_APP_BACKEND_V2_POST_URL=http://localhost:5011
+VITE_APP_WS_SERVER_URL=http://localhost:5012
+```
+
+The build writes these values into the bundle, so rebuild the image after a change. Set them in `.env.production` itself: the image build does not read `.env.production.local`.
+
 ### README from upstream
 
 <p align="center">

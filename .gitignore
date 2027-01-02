@@ -1,5 +1,6 @@
 .DS_Store
 .env.development.local
+.env.development
 .env.local
 .env.production.local
 .env.test.local
@@ -12,6 +13,8 @@
 .vscode
 *.log
 *.tgz
+*.crt
+*.key
 build
 dist
 firebase
@@ -24,6 +27,8 @@ packages/excalidraw/types
 coverage
 dev-dist
 html
+examples/**/bundle.*
 meta*.json
+assets/
 docker-compose.override.yml
 .claude

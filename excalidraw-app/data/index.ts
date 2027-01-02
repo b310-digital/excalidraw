@@ -32,11 +32,24 @@ import { FILE_UPLOAD_MAX_BYTES, ROOM_ID_BYTES } from "../app_constants";
 
 import { encodeFilesForUpload } from "./FileManager";
 import { getStorageBackend } from "./config";
+import { createServerUrl, sceneApiPath } from "./httpStorage";
 
 import type { WS_SUBTYPES } from "../app_constants";
 
-const BACKEND_V2_GET = import.meta.env.VITE_APP_BACKEND_V2_GET_URL;
-const BACKEND_V2_POST = import.meta.env.VITE_APP_BACKEND_V2_POST_URL;
+const BACKEND_V2_GET = import.meta.env
+  .VITE_APP_HTTP_STORAGE_BACKEND_URL_PART_NAME
+  ? createServerUrl(
+      import.meta.env.VITE_APP_HTTP_STORAGE_BACKEND_URL_PART_NAME,
+      sceneApiPath,
+    )
+  : import.meta.env.VITE_APP_BACKEND_V2_GET_URL + sceneApiPath;
+const BACKEND_V2_POST = import.meta.env
+  .VITE_APP_HTTP_STORAGE_BACKEND_URL_PART_NAME
+  ? createServerUrl(
+      import.meta.env.VITE_APP_HTTP_STORAGE_BACKEND_URL_PART_NAME,
+      sceneApiPath,
+    )
+  : import.meta.env.VITE_APP_BACKEND_V2_POST_URL + sceneApiPath;
 
 const generateRoomId = async () => {
   const buffer = new Uint8Array(ROOM_ID_BYTES);

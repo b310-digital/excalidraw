@@ -23,45 +23,27 @@ module.exports.woff2BrowserPlugin = () => {
       if (!isDev && isActive && id.endsWith("/excalidraw/fonts/fonts.css")) {
         return `/* WARN: The following content is generated during excalidraw-app build */
 
-      @font-face {
-        font-family: "Assistant";
-        src: url(${OSS_FONTS_CDN}fonts/Assistant/Assistant-Regular.woff2)
-            format("woff2"),
-          url(./Assistant-Regular.woff2) format("woff2");
-        font-weight: 400;
-        style: normal;
-        display: swap;
-      }
+        @font-face {
+          font-family: "FiraSans";
+          src: url("FiraSans-Regular.otf") format("opentype");
+          font-weight: 400 600;
+          font-style: normal;
+        }
 
-      @font-face {
-        font-family: "Assistant";
-        src: url(${OSS_FONTS_CDN}fonts/Assistant/Assistant-Medium.woff2)
-            format("woff2"),
-          url(./Assistant-Medium.woff2) format("woff2");
-        font-weight: 500;
-        style: normal;
-        display: swap;
-      }
+        @font-face {
+          font-family: "FiraSans";
+          src: url("FiraSans-Light.otf") format("opentype");
+          font-weight: 300;
+          font-style: normal;
+        }
 
-      @font-face {
-        font-family: "Assistant";
-        src: url(${OSS_FONTS_CDN}fonts/Assistant/Assistant-SemiBold.woff2)
-            format("woff2"),
-          url(./Assistant-SemiBold.woff2) format("woff2");
-        font-weight: 600;
-        style: normal;
-        display: swap;
-      }
-
-      @font-face {
-        font-family: "Assistant";
-        src: url(${OSS_FONTS_CDN}fonts/Assistant/Assistant-Bold.woff2)
-            format("woff2"),
-          url(./Assistant-Bold.woff2) format("woff2");
-        font-weight: 700;
-        style: normal;
-        display: swap;
-      }`;
+        @font-face {
+          font-family: "FiraSans";
+          src: url("FiraSans-Bold.otf") format("opentype");
+          font-weight: 700;
+          font-style: normal;
+        }
+        `;
       }
 
       if (!isDev && isActive && id.endsWith("excalidraw-app/index.html")) {
@@ -70,6 +52,7 @@ module.exports.woff2BrowserPlugin = () => {
           `<script>
         // point into our CDN in prod, fallback to root (excalidraw.com) domain in case of issues
         window.EXCALIDRAW_ASSET_PATH = [
+          "/",
           "${OSS_FONTS_CDN}",
           "${OSS_FONTS_FALLBACK}",
         ];
@@ -78,7 +61,7 @@ module.exports.woff2BrowserPlugin = () => {
       <!-- Preload all default fonts to avoid swap on init -->
       <link
         rel="preload"
-        href="${OSS_FONTS_CDN}fonts/Excalifont/Excalifont-Regular-a88b72a24fb54c9f94e3b5fdaa7481c9.woff2"
+        href="Excalifont-Regular-C9eKQy_N.woff2"
         as="font"
         type="font/woff2"
         crossorigin="anonymous"
@@ -93,14 +76,14 @@ module.exports.woff2BrowserPlugin = () => {
       />
       <link
         rel="preload"
-        href="${OSS_FONTS_CDN}fonts/Assistant/Assistant-SemiBold.woff2"
+        href="Virgil-Regular-hO16qHwV.woff2"
         as="font"
         type="font/woff2"
         crossorigin="anonymous"
       />
       <link
         rel="preload"
-        href="${OSS_FONTS_CDN}fonts/ComicShanns/ComicShanns-Regular-279a7b317d12eb88de06167bd672b4b4.woff2"
+        href="ComicShanns-Regular-D0c8wzsC.woff2"
         as="font"
         type="font/woff2"
         crossorigin="anonymous"

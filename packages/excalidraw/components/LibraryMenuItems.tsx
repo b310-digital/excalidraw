@@ -64,6 +64,7 @@ export default function LibraryMenuItems({
   onInsertLibraryItems,
   pendingElements,
   theme,
+  featureFlagLibraryButton,
   id,
   libraryReturnUrl,
   onSelectItems,
@@ -76,6 +77,7 @@ export default function LibraryMenuItems({
   onAddToLibrary: (elements: LibraryItem["elements"]) => void;
   libraryReturnUrl: ExcalidrawProps["libraryReturnUrl"];
   theme: UIAppState["theme"];
+  featureFlagLibraryButton: boolean;
   id: string;
   selectedItems: LibraryItem["id"][];
   onSelectItems: (id: LibraryItem["id"][]) => void;
@@ -279,9 +281,7 @@ export default function LibraryMenuItems({
             </div>
           )}
           <div className="library-menu-items__no-items__hint">
-            {publishedItems.length > 0
-              ? t("library.hint_emptyPrivateLibrary")
-              : t("library.hint_emptyLibrary")}
+            {t("library.hint_emptyPrivateLibrary")}
           </div>
         </div>
       ) : (

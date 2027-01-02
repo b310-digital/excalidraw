@@ -205,10 +205,7 @@ const highlightPoint = <Point extends LocalPoint | GlobalPoint>(
   context.save();
   context.translate(appState.scrollX, appState.scrollY);
 
-  context.fillStyle = getThemedColor(
-    "rgba(105, 101, 219, 0.4)",
-    appState.theme,
-  );
+  context.fillStyle = getThemedColor("rgba(0, 163, 211, 0.4)", appState.theme);
 
   fillCircle(
     context,
@@ -230,7 +227,7 @@ const renderSingleLinearPoint = <Point extends GlobalPoint | LocalPoint>(
   isPhantomPoint: boolean,
   isOverlappingPoint: boolean,
 ) => {
-  context.strokeStyle = getThemedColor("#5e5ad8", appState.theme);
+  context.strokeStyle = getThemedColor("#00a3d3", appState.theme);
   context.setLineDash([]);
   context.fillStyle = getThemedColor(
     "rgba(255, 255, 255, 0.9)",
@@ -238,12 +235,12 @@ const renderSingleLinearPoint = <Point extends GlobalPoint | LocalPoint>(
   );
   if (isSelected) {
     context.fillStyle = getThemedColor(
-      "rgba(134, 131, 226, 0.9)",
+      "rgba(0, 103, 167, 0.9)",
       appState.theme,
     );
   } else if (isPhantomPoint) {
     context.fillStyle = getThemedColor(
-      "rgba(177, 151, 252, 0.7)",
+      "rgba(0, 103, 167, 0.7)",
       appState.theme,
     );
   }
@@ -1216,7 +1213,7 @@ const renderFocusPointConnectionLine = (
   context.translate(appState.scrollX, appState.scrollY);
 
   context.strokeStyle = getThemedColor(
-    "rgba(134, 131, 226, 0.6)",
+    "rgba(0, 163, 211, 0.6)",
     appState.theme,
   );
   context.lineWidth = 1 / appState.zoom.value;
@@ -1240,13 +1237,13 @@ const renderFocusPointCicle = (
   context.save();
   context.translate(appState.scrollX, appState.scrollY);
   context.strokeStyle = getThemedColor(
-    "rgba(134, 131, 226, 0.6)",
+    "rgba(0, 163, 211, 0.6)",
     appState.theme,
   );
   context.lineWidth = 1 / appState.zoom.value;
   context.setLineDash([]);
   context.fillStyle = getThemedColor(
-    isHovered ? "rgba(134, 131, 226, 0.9)" : "rgba(255, 255, 255, 0.9)",
+    isHovered ? "rgba(0, 163, 211, 0.9)" : "rgba(255, 255, 255, 0.9)",
     appState.theme,
   );
 

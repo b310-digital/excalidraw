@@ -12,6 +12,8 @@
 !packages/
 !scripts/
 !tsconfig.json
+!docker/default.conf.template
+!.github/scripts/sbom
 
 # keep (sub)sub directories at the end to exclude from explicit included
 # e.g. ./packages/excalidraw/{dist,node_modules}

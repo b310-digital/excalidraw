@@ -20,8 +20,8 @@
 
     // double .active to force specificity
     &.active.active {
-      background-color: #0fb884;
-      border-color: #0fb884;
+      background-color: var(--color-primary);
+      border-color: var(--color-primary);
 
       svg {
         color: #fff;
@@ -29,8 +29,8 @@
 
       &:hover,
       &:active {
-        background-color: #0fb884;
-        border-color: #0fb884;
+        background-color: var(--color-primary-darker);
+        border-color: var(--color-primary-darker);
       }
     }
   }
@@ -40,7 +40,7 @@
 
     .ToolIcon__icon svg,
     .ToolIcon__label {
-      color: var(--icon-green-fill-color);
+      color: var(--color-primary);
     }
   }
 
@@ -48,9 +48,11 @@
     :root[dir="ltr"] & {
       right: -5px;
     }
+
     :root[dir="rtl"] & {
       left: -5px;
     }
+
     min-width: 1em;
     min-height: 1em;
     line-height: 1;
@@ -58,8 +60,8 @@
     bottom: -5px;
     padding: 3px;
     border-radius: 50%;
-    background-color: $color-green-2;
-    color: $color-green-9;
+    background-color: var(--color-primary-darker);
+    color: #fff;
     font-size: 0.6rem;
     font-family: "Cascadia";
   }

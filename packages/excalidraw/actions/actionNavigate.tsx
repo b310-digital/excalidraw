@@ -20,7 +20,7 @@ import type { Collaborator } from "../types";
 
 export const actionGoToCollaborator = register<Collaborator>({
   name: "goToCollaborator",
-  label: "Go to a collaborator",
+  label: "Zu einem Mitwirkenden gehen",
   viewMode: true,
   trackEvent: { category: "collab" },
   perform: (_elements, appState, collaborator, app) => {

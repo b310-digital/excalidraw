@@ -1,0 +1,11 @@
+{
+  "supplier": { "name": "kitsteam", "url": "https://kits.blog" },
+  "license": "MIT",
+  "images": [
+    {
+      "name": "excalidraw",
+      "image": "ghcr.io/kitsteam/excalidraw",
+      "requiredPackages": ["react"]
+    }
+  ]
+}

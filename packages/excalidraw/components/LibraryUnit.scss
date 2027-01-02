@@ -110,7 +110,7 @@
     align-items: center;
     background: none;
     border: none;
-    color: var(--icon-fill-color);
+    color: var(--white);
     display: flex;
     justify-content: center;
     margin: 0;
@@ -136,7 +136,7 @@
       width: 1rem;
       height: 1rem;
       border-radius: 4px;
-      background-color: var(--color-primary-light);
+      background-color: var(--white);
       border: 1px solid var(--color-primary);
       box-shadow: none !important;
       padding: 2px;
@@ -153,7 +153,7 @@
         background-color: var(--color-primary) !important;
 
         svg {
-          color: var(--color-primary-light);
+          color: var(--white);
         }
       }
     }
@@ -181,7 +181,7 @@
     pointer-events: none;
 
     svg {
-      color: var(--color-primary-light);
+      color: var(--white);
       width: 1rem;
       height: 1rem;
     }

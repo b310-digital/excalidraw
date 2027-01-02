@@ -9,6 +9,10 @@ Excalidraw is a **monorepo** with a clear separation between the core library an
 - **`packages/`** - Core packages: `@excalidraw/common`, `@excalidraw/element`, `@excalidraw/history`, `@excalidraw/math`, `@excalidraw/utils`
 - **`examples/`** - Integration examples (NextJS, browser script)
 
+## Privacy: No External Live Requests (kits branch)
+
+For privacy reasons, the kits branch allows no live dependency on external services and no request from the browser to a third party. The app runs entirely on its own infrastructure, so the branch disables or removes upstream features such as the Google Fonts resolver, the AI features, Excalidraw+ and Sentry. When merging upstream, disable or remove every new request to another host. `AGENTS.md` lists the disabled features and what to check.
+
 ## Development Workflow
 
 1. **Package Development**: Work in `packages/*` for editor features

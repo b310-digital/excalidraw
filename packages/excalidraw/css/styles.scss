@@ -39,7 +39,7 @@ body.excalidraw-cursor-resize * {
 }
 
 .excalidraw {
-  --ui-font: Assistant, system-ui, BlinkMacSystemFont, -apple-system, Segoe UI,
+  --ui-font: FiraSans, system-ui, BlinkMacSystemFont, -apple-system, Segoe UI,
     Roboto, Helvetica, Arial, sans-serif;
   --viewport-status-frame-border-width: 0px;
 
@@ -97,6 +97,7 @@ body.excalidraw-cursor-resize * {
     &:hover {
       text-decoration: underline;
     }
+
     &:active {
       text-decoration: none;
     }
@@ -274,7 +275,16 @@ body.excalidraw-cursor-resize * {
     label,
     button,
     .zIndexButton {
-      @include outlineButtonIconStyles;
+      @include outlineButtonStyles;
+
+      background-color: transparent;
+
+      padding: 0;
+
+      svg {
+        width: var(--default-icon-size);
+        height: var(--default-icon-size);
+      }
     }
   }
 
@@ -354,6 +364,7 @@ body.excalidraw-cursor-resize * {
         --icon-fill-color: #fff;
         --keybinding-color: #fff;
       }
+
       &.active {
         background-color: var(--color-primary);
       }
@@ -872,6 +883,26 @@ body.excalidraw-cursor-resize * {
     }
   }
 
+  .info-icon {
+    display: flex;
+    cursor: pointer;
+    fill: $color-gray-6;
+    padding: 0;
+    margin: 0;
+    margin-left: 5px;
+    background: none;
+    color: var(--icon-fill-color);
+
+    svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    &:hover {
+      background: none;
+    }
+  }
+
   // always rendered as a flex column of [toast, scroll-back-to-content,
   // badge] — children are centered/spaced via flex. The desktop stack is
   // placed by `.exc-regions` above; mobile positioning is applied in the
@@ -1143,9 +1174,11 @@ body.excalidraw-cursor-resize * {
     background: var(--scrollbar-thumb);
     border-radius: 10px;
   }
+
   ::-webkit-scrollbar-thumb:hover {
     background: var(--scrollbar-thumb-hover);
   }
+
   ::-webkit-scrollbar-thumb:active {
     background: var(--scrollbar-thumb);
   }
@@ -1183,6 +1216,7 @@ body.excalidraw-cursor-resize * {
       display: none;
     }
   }
+
   .UserList-Wrapper {
     margin: 0;
     padding: 0;
@@ -1233,6 +1267,7 @@ body.excalidraw-cursor-resize * {
     .excalidraw__paragraph:first-child {
       margin-top: 0;
     }
+
     .excalidraw__paragraph + .excalidraw__paragraph {
       margin-top: 0rem;
     }
@@ -1357,6 +1392,6 @@ body.excalidraw-cursor-resize * {
     color: #fff;
     font-weight: 700;
     letter-spacing: 0.6px;
-    font-family: "Assistant";
+    font-family: "FiraSans";
   }
 }

@@ -65,6 +65,7 @@ import type {
 import type { Mutable, ValueOf } from "@excalidraw/common/utility-types";
 
 import { getStorageBackend, storageBackend } from "../data/config";
+import { createServerUrl } from "../data/httpStorage";
 
 import { appJotaiStore, atom } from "../app-jotai";
 import {
@@ -86,6 +87,7 @@ import { FileStatusStore } from "../data/fileStatusStore";
 import { LocalData } from "../data/LocalData";
 import {
   importUsernameFromLocalStorage,
+  saveLastUsedRoomsToLocalStorage,
   saveUsernameToLocalStorage,
 } from "../data/localStorage";
 import { resetBrowserStateVersions } from "../data/tabSync";
@@ -457,7 +459,7 @@ class Collab extends PureComponent<CollabProps, CollabState> {
       // that could have been saved in other tabs while we were collaborating
       resetBrowserStateVersions();
 
-      window.history.pushState({}, APP_NAME, window.location.origin);
+      window.history.pushState({}, APP_NAME, `${window.location.origin}/app`);
       this.destroySocketClient();
 
       LocalData.fileStorage.reset();
@@ -647,11 +649,9 @@ class Collab extends PureComponent<CollabProps, CollabState> {
       ({ roomId, roomKey } = existingRoomLinkData);
     } else {
       ({ roomId, roomKey } = await generateCollaborationLinkData());
-      window.history.pushState(
-        {},
-        APP_NAME,
-        getCollaborationLink({ roomId, roomKey }),
-      );
+      const collabLink = getCollaborationLink({ roomId, roomKey });
+      window.history.pushState({}, APP_NAME, collabLink);
+      saveLastUsedRoomsToLocalStorage(collabLink);
     }
 
     // TODO: `ImportedDataState` type here seems abused
@@ -682,9 +682,17 @@ class Collab extends PureComponent<CollabProps, CollabState> {
     };
     this.fallbackInitializationHandler = fallbackInitializationHandler;
 
+    let socketUrl = import.meta.env.VITE_APP_WS_SERVER_URL;
+
+    if (import.meta.env.VITE_APP_HTTP_STORAGE_WS_URL_PART_NAME) {
+      socketUrl = createServerUrl(
+        import.meta.env.VITE_APP_HTTP_STORAGE_WS_URL_PART_NAME,
+      );
+    }
+
     try {
       this.portal.socket = this.portal.open(
-        socketIOClient(import.meta.env.VITE_APP_WS_SERVER_URL, {
+        socketIOClient(socketUrl, {
           transports: ["websocket", "polling"],
         }),
         roomId,

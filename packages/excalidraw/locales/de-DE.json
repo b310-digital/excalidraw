@@ -1,7 +1,7 @@
 {
   "labels": {
     "signUp": "Registrieren",
-    "signIn": "Login",
+    "signIn": "Anmelden",
     "upgrade": "Upgrade",
     "paste": "Einfügen",
     "pasteAsPlaintext": "Als unformatierten Text einfügen",
@@ -135,6 +135,7 @@
     "flipHorizontal": "Horizontal spiegeln",
     "flipVertical": "Vertikal spiegeln",
     "viewMode": "Ansichtsmodus",
+    "visualDebug": "Visuelles Debugging",
     "share": "Teilen",
     "showStroke": "Auswahl für Strichfarbe anzeigen",
     "showBackground": "Hintergrundfarbe auswählen",
@@ -199,14 +200,20 @@
     "preferences": "Einstellungen",
     "preferences_toolLock": "Werkzeug sperren",
     "boxSelectionMode": "Auswählen bei",
-    "boxSelectionContain": "Umfassung",
-    "boxSelectionOverlap": "Überlappung",
+    "boxSelectionContain": "Umschließen",
+    "boxSelectionOverlap": "Überlappen",
     "arrowBinding": "Pfeilbindung",
     "midpointSnapping": "An Mittelpunkten einrasten",
     "showHints": "Werkzeugleisten-Hinweise",
-    "inputDevice": "Eingabegerät",
+    "inputDevice": "Eingabe",
     "inputDeviceTrackpad": "Trackpad",
-    "inputDeviceMouse": "Maus"
+    "inputDeviceMouse": "Maus",
+    "tryExcalidrawPlus": "Excalidraw+ ausprobieren",
+    "plusFreeTrial": "14 Tage kostenlos testen",
+    "addSelectionToLibrary": "Auswahl zur Bibliothek hinzufügen",
+    "arrange": "Anordnen",
+    "convertToPieSlice": "In Kreissegment umwandeln",
+    "zoomToFitEnlarge": "Auf alle Elemente zoomen (vergrößern)"
   },
   "elementLink": {
     "title": "Link zum Objekt",
@@ -298,7 +305,8 @@
     "removeItemsFromsLibrary": "{{count}} Element(e) aus der Bibliothek löschen?",
     "invalidEncryptionKey": "Verschlüsselungsschlüssel muss 22 Zeichen lang sein. Die Live-Zusammenarbeit ist deaktiviert.",
     "collabOfflineWarning": "Keine Internetverbindung verfügbar.\nDeine Änderungen werden nicht gespeichert!",
-    "localStorageQuotaExceeded": "Browserspeicher voll. Änderungen werden nicht gespeichert."
+    "localStorageQuotaExceeded": "Browserspeicher voll. Änderungen werden nicht gespeichert.",
+    "collabNewerVersion": "Eine Person nutzt eine neuere Version von Excalidraw. Lade die Seite neu, um weiter gemeinsam zu arbeiten."
   },
   "errors": {
     "unsupportedFileType": "Nicht unterstützter Dateityp.",
@@ -348,16 +356,16 @@
     "stickynote": "Haftnotiz",
     "embeddable": "Web-Einbettung",
     "laser": "Laserpointer",
-    "autoshape": "Zeichnung zu Form",
-    "bucketfill": "Fülleimer",
+    "autoshape": "Formerkennung",
+    "bucketfill": "Farbeimer",
     "hand": "Hand (Schwenkwerkzeug)",
     "extraTools": "Weitere Werkzeuge",
     "mermaidToExcalidraw": "Mermaid zu Excalidraw",
     "convertElementType": "Formtyp umschalten"
   },
   "bucketfill": {
-    "noRegion": "Konnte hier keine geschlossene Region zum Ausfüllen finden.",
-    "tooComplex": "Diese Region ist zu komplex, um sie auszufüllen."
+    "noRegion": "Hier wurde kein geschlossener Bereich zum Füllen gefunden.",
+    "tooComplex": "Dieser Bereich ist zu komplex zum Füllen."
   },
   "element": {
     "rectangle": "Rechteck",
@@ -390,7 +398,7 @@
     "freeDraw": "Klicke und ziehe. Lass los, wenn du fertig bist",
     "text": "Tipp: Du kannst auch Text hinzufügen, indem du mit dem Auswahlwerkzeug auf eine beliebige Stelle doppelklickst",
     "embeddable": "Klicken und ziehen, um eine Webseiten-Einbettung zu erstellen",
-    "stickynote": "Klicke, um eine Notiz zu platzieren oder ziehe diese um die Größe zu verändern",
+    "stickynote": "Klicke, um eine Notiz zu platzieren, oder ziehe, um ihre Größe festzulegen",
     "autoshape": "Zeichne Rechtecke, Kreise, Rauten, Linien und Pfeile",
     "text_selected": "Doppelklicken oder {{shortcut}} drücken, um Text zu bearbeiten",
     "text_editing": "Drücke {{shortcut_1}} oder {{shortcut_2}}, um die Bearbeitung abzuschließen",
@@ -399,7 +407,7 @@
     "lockAngle": "Halte {{shortcut}} gedrückt, um den Winkel einzuschränken",
     "resize": "Halte {{shortcut_1}} gedrückt, um die Proportionen beizubehalten.\n{{shortcut_2}} gedrückt halten, um von der Mitte aus zu skalieren",
     "resizeImage": "Halte {{shortcut_1}} gedrückt, um frei zu skalieren.\n{{shortcut_2}} gedrückt halten, um von der Mitte aus zu skalieren",
-    "resizeStickyNote": "Halte {{shortcut_1}} um die Größe frei zu ändern oder {{shortcut_2}} um die Größe von der Mitte aus zu ändern",
+    "resizeStickyNote": "Halte {{shortcut_1}} gedrückt, um frei zu skalieren.\n{{shortcut_2}} gedrückt halten, um von der Mitte aus zu skalieren",
     "rotate": "Halte {{shortcut}} gedrückt, um den Winkel einzuschränken",
     "toggleArrowhead": "Doppelklicke, um die Pfeilspitze umzuschalten",
     "lineEditor_info": "Halte {{shortcut_1}} gedrückt und doppelklicke oder drücke {{shortcut_2}}, um Punkte zu bearbeiten",
@@ -438,6 +446,8 @@
     "desc_privacy": "Keine Sorge, die Sitzung ist Ende-zu-Ende verschlüsselt und vollständig privat. Nicht einmal unser Server kann sehen, was du zeichnest.",
     "button_startSession": "Sitzung starten",
     "button_stopSession": "Sitzung beenden",
+    "button_downloadPNG": "PNG downloaden",
+    "button_downloadSVG": "SVG downloaden",
     "desc_inProgressIntro": "Die Live-Sitzung wird nun ausgeführt.",
     "desc_shareLink": "Teile diesen Link mit allen, mit denen du zusammenarbeiten möchtest:",
     "desc_exitSession": "Wenn du die Sitzung beendest, wird deine Verbindung zum Raum getrennt. Du kannst jedoch lokal weiter an der Zeichnung arbeiten. Beachte, dass dies keine Auswirkungen auf andere hat und diese weiterhin gemeinsam an ihrer Version arbeiten können.",
@@ -541,10 +551,12 @@
       "darkMode": "Dunkler Modus",
       "embedScene": "Szene einbetten",
       "scale": "Skalierung",
-      "padding": "Abstand"
+      "padding": "Abstand",
+      "yourDisplay": "dein Bildschirm"
     },
     "tooltip": {
-      "embedScene": "Die Zeichnungsdaten werden in der exportierten PNG/SVG-Datei gespeichert, sodass die Szene daraus wiederhergestellt werden kann.\nDadurch wird die exportierte Datei größer."
+      "embedScene": "Die Zeichnungsdaten werden in der exportierten PNG/SVG-Datei gespeichert, sodass die Szene daraus wiederhergestellt werden kann.\nDadurch wird die exportierte Datei größer.",
+      "scaleMatchesDisplay": "Entspricht der Skalierung deines Bildschirms ({{percent}} %), das Bild sieht also aus wie deine Zeichenfläche bei 100 % Zoom."
     },
     "title": {
       "exportToPng": "Als PNG exportieren",
@@ -576,7 +588,11 @@
     "version": "Version",
     "versionCopy": "Zum Kopieren klicken",
     "versionNotAvailable": "Version nicht verfügbar",
-    "width": "Breite"
+    "width": "Breite",
+    "arcSweep": "Bogen",
+    "arcStart": "Start",
+    "arcShowInDegrees": "{{property}} (klicken für Grad)",
+    "arcShowInPercent": "{{property}} (klicken für Prozent)"
   },
   "toast": {
     "addedToLibrary": "Zur Bibliothek hinzugefügt",
@@ -591,7 +607,11 @@
     "pasteAsSingleElement": "Verwende {{shortcut}} , um als einzelnes Element\neinzufügen oder in einen existierenden Texteditor einzufügen",
     "unableToEmbed": "Einbetten dieser URL ist derzeit nicht zulässig. Erstelle einen Issue auf GitHub, um die URL freigeben zu lassen",
     "unrecognizedLinkFormat": "Der eingebettete Link stimmt nicht mit dem erwarteten Format überein. Bitte versuche, den Einbettungs-Code der Quellseite einzufügen",
-    "elementLinkCopied": "Link in Zwischenablage kopiert"
+    "elementLinkCopied": "Link in Zwischenablage kopiert",
+    "pastedAsSingleText": "Als ein einzelnes Textelement eingefügt.",
+    "splitIntoTextElements": "In einzelne Textelemente aufteilen",
+    "pastedAsTextElements": "Als einzelne Textelemente eingefügt.",
+    "pasteAsSingleText": "Als ein einzelnes Textelement einfügen"
   },
   "colors": {
     "transparent": "Transparent",
@@ -633,9 +653,9 @@
     "hexCode": "Hex-Code",
     "noShades": "Keine Schattierungen für diese Farbe verfügbar",
     "invalidColor": "Keine gültige Farbe",
-    "invalidHexLength": "Hex-Code muss 3, 4, 6 oder 8 Zeichen lang sein",
-    "topPicksTip": "Tipp: Ziehe eine Farbe auf deine Top Picks um sie anzupinnen",
-    "resetTopPicks": "Zurücksetzen auf die Standard Top Picks"
+    "invalidHexLength": "Der Hex-Code muss 3, 4, 6 oder 8 Zeichen lang sein",
+    "topPicksTip": "Tipp: Ziehe eine beliebige Farbe auf deine Favoriten, um sie anzuheften",
+    "resetTopPicks": "Standard-Favoriten wiederherstellen"
   },
   "overwriteConfirm": {
     "action": {
@@ -713,7 +733,7 @@
     "placeholder": {
       "title": "Gestalte dein Diagramm",
       "description": "Beschreibe das Diagramm, das du erstellen möchtest, und wir generieren es für dich.",
-      "hint": "Derzeit beherrschen wir Fluss-, Sequenz-, Klassen-, Zustands- und Entity-Relationship-Diagramme."
+      "hint": "Derzeit unterstützen wir Flussdiagramme sowie Sequenz-, Klassen-, Zustands- und Entity-Relationship-Diagramme."
     },
     "preview": "Vorschau",
     "insert": "Einfügen",
@@ -747,7 +767,17 @@
     "availableFonts": "Verfügbare Schriftarten",
     "empty": "Keine Schriftarten gefunden",
     "topPicksTip": "Tipp: Ziehe eine Schriftart auf deine Top Picks um sie anzupinnen",
-    "resetTopPicks": "Zurücksetzen auf die Standard Top Picks"
+    "resetTopPicks": "Zurücksetzen auf die Standard Top Picks",
+    "favoriteFonts": "Favoriten",
+    "loadMore": "Weitere Schriftarten durchsuchen",
+    "loadingMore": "Lädt…",
+    "searchForMore": "Nutze die Suche für weitere",
+    "addToFavorites": "Zu Favoriten ziehen",
+    "removeFromFavorites": "Favorit entfernen",
+    "searchResults": "Suchergebnisse",
+    "moreResults": "+{{count}} weitere, tippe weiter, um einzugrenzen",
+    "didYouMean": "Meintest du…",
+    "searching": "Suche läuft…"
   },
   "userList": {
     "empty": "Keine Benutzer gefunden",

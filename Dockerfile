@@ -40,6 +40,30 @@ ARG VITE_APP_ROOM_PORT=5012
 
 RUN npm_config_target_arch=${TARGETARCH} pnpm build:app:docker
 
+# The app is deployed as a bundle, so the image contains no package.json of its
+# packages and the SBOM scanner misses them. pnpm sbom writes the app and its
+# runtime dependencies to a CycloneDX file, which the scanner reads from the
+# image.
+# excalidraw-app depends on the packages under packages/ as workspace:*
+# dependencies, and pnpm sbom does not follow them for a single package. The
+# filter excalidraw-app... selects the app and every workspace package it
+# depends on, so their dependencies appear in the SBOM too. The examples/
+# workspaces are not part of the image.
+# pnpm sbom reads the licenses from the store, so the command mounts the same
+# store cache as pnpm install. strip-emails.jq removes the email addresses
+# from the package metadata, and fails the build if one remains.
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
+    apt-get update \
+ && apt-get install -y --no-install-recommends jq \
+ && rm -rf /var/lib/apt/lists/* \
+ && pnpm --filter "excalidraw-app..." sbom \
+  --store-dir /pnpm/store \
+  --prod \
+  --sbom-format cyclonedx --sbom-type application \
+  --out /tmp/excalidraw-app.cdx.json \
+ && jq -f .github/scripts/sbom/strip-emails.jq /tmp/excalidraw-app.cdx.json \
+  > /node/app/excalidraw-app.cdx.json
+
 FROM nginx/nginx-unprivileged:1.30.9-alpine3.24-slim@sha256:68069c02fe0c6c463c156022a2f082488504adef547c2423e94e01e1d92646fd AS production
 
 # Alpine 3.24 publishes security fixes for zlib and busybox before the base
@@ -52,31 +76,17 @@ USER root
 RUN apk upgrade --no-cache zlib busybox busybox-binsh ssl_client
 USER 101
 
+# nginx listens on NGINX_PORT (rendered from the template at container start).
+# Defaults to 8080, the port of the unprivileged nginx image.
+ENV NGINX_PORT=8080
+
+# The template falls back to index.html for unknown paths, because
+# react-router-dom resolves the kits routes, such as /app, in the browser.
+COPY docker/default.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=production_buildstage /node/app/excalidraw-app/build /usr/share/nginx/html
+COPY --from=production_buildstage /node/app/excalidraw-app.cdx.json /usr/share/excalidraw/
 
-# Serve upstream's 404 page (public/404.html) for unknown paths. The paths in
-# excalidraw-app/app_routes.ts serve the app, as the rewrites in vercel.json do.
-COPY <<'EOF' /etc/nginx/conf.d/default.conf
-server {
-    listen       8080;
-    server_name  localhost;
-    root         /usr/share/nginx/html;
-    index        index.html;
-
-    location / {
-        try_files $uri $uri/ =404;
-    }
-
-    location = /excalidraw-plus-export {
-        try_files /index.html =404;
-    }
-
-    error_page 404 /404.html;
-    error_page 500 502 503 504 /50x.html;
-}
-EOF
-
-HEALTHCHECK CMD wget -q -O /dev/null http://127.0.0.1:8080 || exit 1
+HEALTHCHECK CMD wget -q -O /dev/null http://127.0.0.1:${NGINX_PORT} || exit 1
 
 FROM build AS development
 

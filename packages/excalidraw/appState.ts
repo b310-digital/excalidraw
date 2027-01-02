@@ -85,6 +85,8 @@ export const getDefaultAppState = (
   ownerWindow?: Window | null,
 ): Omit<AppState, "offsetTop" | "offsetLeft" | "width" | "height"> => {
   return {
+    featureFlagWelcomeScreen: false,
+    featureFlagLibraryButton: false,
     showWelcomeScreen: false,
     theme: THEME.LIGHT,
     collaborators: new Map(),
@@ -223,7 +225,9 @@ const APP_STATE_STORAGE_CONF = (<
   T extends Record<keyof AppState, Values>,
 >(config: { [K in keyof T]: K extends keyof AppState ? T[K] : never }) =>
   config)({
-  showWelcomeScreen: { browser: true, export: false, server: false },
+  featureFlagWelcomeScreen: { browser: false, export: false, server: false },
+  featureFlagLibraryButton: { browser: false, export: false, server: false },
+  showWelcomeScreen: { browser: false, export: false, server: false },
   theme: { browser: true, export: false, server: false },
   collaborators: { browser: false, export: false, server: false },
   currentItemBackgroundColor: { browser: true, export: false, server: false },

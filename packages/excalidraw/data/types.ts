@@ -64,3 +64,8 @@ export interface ImportedLibraryData extends Partial<ExportedLibraryData> {
 export type ExcalidrawLibraryIds = {
   itemIds: LibraryItem["id"][];
 };
+
+export interface KitsLastUsedState {
+  link: string;
+  createdAt: Date;
+}

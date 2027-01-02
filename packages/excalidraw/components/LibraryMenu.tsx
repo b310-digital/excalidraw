@@ -145,6 +145,7 @@ const LibraryMenuContent = memo(
     return (
       <LibraryMenuWrapper>
         <LibraryMenuItems
+          featureFlagLibraryButton={false}
           isLoading={libraryItemsData.status === "loading"}
           libraryItems={libraryItems}
           onAddToLibrary={_onAddToLibrary}

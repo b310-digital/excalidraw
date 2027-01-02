@@ -1,10 +1,10 @@
 @use "../packages/excalidraw/css/variables.module" as *;
 
 .excalidraw {
-  --color-primary-contrast-offset: #625ee0; // to offset Chubb illusion
+  --color-primary-contrast-offset: #00a3d3; // to offset Chubb illusion
 
   &.theme--dark {
-    --color-primary-contrast-offset: #726dff; // to offset Chubb illusion
+    --color-primary-contrast-offset: #00a3d3; // to offset Chubb illusion
   }
 
   .footer-center {
@@ -32,8 +32,8 @@
   .dropdown-menu-container {
     .dropdown-menu-item {
       &.active-collab {
-        background-color: #ecfdf5;
-        color: #064e3c;
+        background-color: var(--color-primary);
+        color: var(--border-radius-md);
       }
       &.highlighted {
         color: var(--color-promo);
@@ -48,7 +48,7 @@
   &.theme--dark {
     .dropdown-menu-item {
       &.active-collab {
-        background-color: #064e3c;
+        background-color: var(--color-primary);
         color: #ecfdf5;
       }
     }

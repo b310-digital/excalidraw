@@ -1,6 +1,34 @@
 @use "../../packages/excalidraw/css/variables.module" as *;
 
 .excalidraw {
+  .ShareDialog__qrContainer {
+    display: flex;
+    margin: 1.5em 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @include isMobile {
+      flex-direction: column;
+    }
+  }
+
+  .ShareDialog__qrDownloadContainer {
+    display: flex;
+    margin: 1.5em 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @include isMobile {
+      flex-direction: column;
+    }
+
+    button {
+      margin: 5px;
+    }
+  }
+
   .ShareDialog {
     display: flex;
     flex-direction: column;
@@ -43,7 +71,7 @@
       border: none;
       border-radius: 0.6875rem;
 
-      font-family: "Assistant";
+      font-family: "FiraSans";
       font-style: normal;
       font-weight: 600;
       font-size: 0.75rem;
@@ -71,7 +99,7 @@
     }
 
     &__picker {
-      font-family: "Assistant";
+      font-family: "FiraSans";
 
       &__illustration {
         display: flex;

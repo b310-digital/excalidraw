@@ -8,6 +8,22 @@ This is a fork of Excalidraw that removes Firebase dependencies and adds support
 
 **Important**: This fork's key architectural difference from upstream Excalidraw is the pluggable storage backend system that allows HTTP-based storage instead of requiring Firebase.
 
+## Privacy: No External Live Requests (kits branch)
+
+For privacy reasons, the kits branch allows no live dependency on external services and no request from the browser to a third party. The app must run entirely on its own infrastructure: the static bundle, the storage backend and the collaboration server. The branch therefore disables or removes upstream features that load from or report to other hosts:
+
+- Google Fonts: the font resolver (`excalidraw-app/data/googleFonts.tsx`) is removed, so `<Excalidraw>` gets no `fontProviders`. The `preconnect` links to `fonts.googleapis.com` and `fonts.gstatic.com` in `excalidraw-app/index.html` stay commented out. Fonts ship with the bundle.
+- AI features: `aiEnabled={false}` in `excalidraw-app/App.tsx`.
+- Excalidraw+: the promo banner and the Excalidraw+ commands are removed. The overwrite dialog offers the Excalidraw+ export only when `VITE_APP_PLUS_LP` is set.
+- Library publishing: the "Publish" entry in the library menu and its dialog are removed, because the form sent the library and the author's details to an Excalidraw cloud function.
+- Social links: the X, Discord and YouTube links are removed, also from the help dialog. The Brave warning names Discord without a link, so that the translations stay as upstream ships them. GitHub links, including the issue links on the crash screen and in the Brave warning, point to `kitsteam/excalidraw`.
+- Excalidraw+ redirect: the script in `excalidraw-app/index.html` that redirected to `app.excalidraw.com` is removed, and the encryption icon links nowhere.
+- Sentry: `build:app:docker` builds with `VITE_APP_DISABLE_SENTRY=true`.
+- Firebase: not installed, see the storage backend section below.
+- Vercel: the branch has no `vercel.json`. A release builds a Docker image and publishes it to `ghcr.io` (`.github/workflows/release.yml`). The workflows contact GitHub, Docker Hub, the npm registry and the pinned Syft image only.
+
+When merging upstream, check new code for requests to other hosts, such as `fetch`, `<link>`, `<script>`, `import()` from a URL, font or image CDNs, analytics and telemetry. Disable or remove each one. Never add a dependency that loads code or data from a third-party host at runtime.
+
 ## Monorepo Structure
 
 ```

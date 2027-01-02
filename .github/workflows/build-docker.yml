@@ -47,9 +47,17 @@ jobs:
           }
           check / 200 "<title>Excalidraw"
           check /excalidraw-plus-export 200 "<title>Excalidraw"
-          check /does-not-exist 404 "Page not found"
+          # nginx serves index.html for unknown paths, so react-router-dom
+          # resolves the kits routes in the browser
+          check /app 200 "<title>Excalidraw"
           check /sw.js 200 "workbox"
           check /manifest.webmanifest 200 "Excalidraw"
+
+          # the SBOM that pnpm sbom wrote lists the app's runtime packages
+          docker exec excalidraw-ci cat /usr/share/excalidraw/excalidraw-app.cdx.json > app.cdx.json
+          jq -e '.bomFormat == "CycloneDX"
+            and ([.components[].name] | index("react") and index("perfect-freehand"))' \
+            app.cdx.json > /dev/null
 
           # runs as the unprivileged nginx user
           test "$(docker exec excalidraw-ci id -u)" = "101"
